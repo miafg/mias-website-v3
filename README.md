@@ -1,2 +1,141 @@
 # mias-website-v3
-Experimental website using agentic coding
+
+Mia's personal site and kitchen lab, including a recipe cost calculator.
+React + TypeScript frontend, Node.js serverless backend, hosted on Vercel.
+
+- **Live site:** https://miafroehlinggallier.com
+- **Repo:** https://github.com/miafg/mias-website-v3
+- **Vercel project:** https://vercel.com/mia-328e/mias-website-v3
+
+---
+
+## Hosting and deployment
+
+### Where it's hosted
+
+| Piece                 | Where                                                                                    |
+| --------------------- | ---------------------------------------------------------------------------------------- |
+| Website (React build) | Vercel, served from `dist/` after `npm run build`                                        |
+| Backend (`/api/*`)    | Vercel serverless functions (Node.js), one per file in `api/`                            |
+| Secrets (API keys)    | Vercel → Project → **Settings → Environment Variables** (never in the repo)              |
+| Domain                | Registered and DNS-managed in **AWS Route 53**                                           |
+| DNS records           | Apex `A` record and `www` `CNAME` pointing to Vercel (values from Vercel's Domains page) |
+| HTTPS                 | Certificates issued and renewed automatically by Vercel                                  |
+
+Vercel reads its build settings from `vercel.json` (Vite framework, `npm run build`, output in
+`dist/`, and a rewrite so React Router handles every non-`/api` path).
+
+### How to deploy
+
+Deploys happen automatically from GitHub; there is no manual deploy step.
+
+1. **Create a branch** and push your changes.
+2. **Open a pull request** into `main`. Vercel builds a **preview deployment** and posts its
+   link on the PR. This is the test environment: check your change there.
+   Preview links are private by default, so log in to Vercel to view them.
+3. **Merge the PR into `main`.** Vercel builds and deploys to production at
+   miafroehlinggallier.com, usually within a minute or two.
+
+To **roll back**, open the Vercel project → **Deployments**, pick an earlier production
+deployment, and choose **Promote to Production** (or revert the commit on `main`).
+
+### Environment variables
+
+Set these in Vercel for both **Production** and **Preview**. A change only takes effect on the
+next deployment, so redeploy after editing them.
+
+| Name                                       | Used for                                                           |
+| ------------------------------------------ | ------------------------------------------------------------------ |
+| `OPENAI_API_KEY` (or `ANTHROPIC_API_KEY`)  | Reading recipe text into ingredients. Set one.                     |
+| `OPENAI_MODEL` / `ANTHROPIC_MODEL`         | Optional. Overrides the default (cheapest) model.                  |
+| `KROGER_CLIENT_ID`, `KROGER_CLIENT_SECRET` | Kroger store and product prices. The app needs the Products scope. |
+
+To check a deployment's configuration, open `<deployment-url>/api/health`. It reports which
+AI provider is configured and whether Kroger is set up, never the secret values.
+
+---
+
+## Running locally
+
+### Prerequisites
+
+- **Node.js 20 or newer** (`node --version`)
+- **npm** (comes with Node)
+- **Vercel CLI** for running the backend locally: `npm install --global vercel`
+- Access to the Vercel project, or your own API keys (see step 3)
+
+### Setup
+
+```bash
+# 1. Clone and install
+git clone https://github.com/miafg/mias-website-v3.git
+cd mias-website-v3
+npm install
+
+# 2. Link your local copy to the Vercel project (one time; opens a browser to log in)
+vercel link
+
+# 3. Get environment variables, either:
+vercel env pull .env.local        # a) pull them from Vercel (needs project access), or
+cp .env.example .env.local        # b) copy the template and fill in your own keys
+```
+
+`.env.local` is git-ignored. Never commit it.
+
+### Run the site
+
+```bash
+vercel dev
+```
+
+Opens the full app, frontend and `/api` functions together, at http://localhost:3000.
+Code changes reload automatically.
+
+**Frontend only:** `npm run dev` starts just the Vite dev server (http://localhost:5173). It
+forwards `/api` requests to `vercel dev` on port 3000, so run both if you need the backend.
+
+**Production build locally:** `npm run build && npm run preview` builds into `dist/` and serves
+it, to check the exact output Vercel will deploy (frontend only).
+
+### Tests and checks
+
+```bash
+npm run check          # everything CI-style: typecheck, lint, formatting, tests
+npm test               # unit tests once
+npx vitest             # unit tests in watch mode while you work
+npm run lint           # ESLint only
+npm run format         # auto-fix formatting with Prettier
+```
+
+Tests live next to the code they cover (`backend/tests/`, `frontend/src/**/*.test.ts`) and
+never call the real OpenAI, Anthropic or Kroger APIs, so they're free and work offline.
+
+Run `npm run check` before opening a pull request.
+
+---
+
+## Project structure
+
+```
+api/        Vercel entry points only. Each file is a thin pointer into backend/.
+backend/    Server code: config, handlers, services (AI, Kroger), middleware.
+frontend/   React app: pages, components, hooks, lib, constants, styles.
+shared/     Types used by both frontend and backend.
+assets/     Static files served from the site root (logo, images, favicon).
+```
+
+All colors, fonts and sizes live in `frontend/src/styles/tokens.css`. Change a value there and
+it updates across the site.
+
+## Code conventions
+
+- **Descriptive names.** Every variable and function name says what it holds or does
+  (`getConfiguredAiProvider`, `rootElement`), not abbreviations (`env`, `has`, `el`).
+- **No explanatory comments.** File, function and variable names should explain the code on their
+  own. If something needs a comment to be understood, rename it instead. Design notes and
+  how-tos belong in this README, not in code.
+- **Reuse helpers instead of redefining them.** Search for an existing helper before writing
+  a new one, and never shadow or duplicate one.
+- **Only extract a helper when it earns it.** A one-line piece of logic used in one place stays
+  inline. Extract when it's reused or when it needs a name to be understood.
+- **Constants in their own files** (`backend/src/config/constants.ts`, `frontend/src/constants/`).

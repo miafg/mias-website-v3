@@ -1,0 +1,40 @@
+:root {
+  /* Neutrals */
+  --color-paper: #f3f1eb;
+  --color-card: #fbf7ef;
+  --color-rice: #ebe0cc;
+  --color-ink: #1a1716;
+  --color-ink-soft: #4a403b;
+  --color-line: #d8c8b2;
+  --color-rule: #f0c6b6;
+
+  /* Accent */
+  --color-accent: #e5483f;
+  --color-accent-strong: #b8322b;
+
+  /* Food colors */
+  --color-orange: #eb6c3a;
+  --color-salmon: #ee937b;
+  --color-yolk: #efc73d;
+  --color-sage: #9db06f;
+
+  /* Type */
+  --font-display: 'Unbounded', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --text-display: clamp(3rem, 8vw, 6rem);
+  --text-h1: clamp(2.5rem, 5vw, 3.75rem);
+  --text-h2: clamp(2rem, 4vw, 3.5rem);
+  --text-h3: 1.125rem;
+  --text-body: 1.0625rem;
+  --text-small: 0.875rem;
+  --tracking-display: -0.045em;
+
+  /* Shape & space */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --space-page: clamp(1.25rem, 4vw, 3rem);
+  --max-width: 1184px;
+  --shadow-card: 0 14px 30px -22px rgb(26 23 22 / 50%);
+}
