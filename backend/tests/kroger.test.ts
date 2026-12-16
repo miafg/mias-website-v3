@@ -141,6 +141,49 @@ describe('GET /api/kroger/products', () => {
     expect(productsUrl.searchParams.get('filter.locationId')).toBe('01800123');
   });
 
+  it('leaves out products that are not food', async () => {
+    stubKroger({
+      data: [
+        {
+          productId: 'body-wash',
+          description: 'Dove Men+Care ® Body Wash Sandalwood Cardamom',
+          categories: ['Health & Beauty'],
+          items: [{ size: '26 oz', price: { regular: 11.99 } }],
+        },
+        {
+          productId: 'candle',
+          description: 'Cardamom Chai Scented Candle',
+          items: [{ size: '1 ct', price: { regular: 9.99 } }],
+        },
+        {
+          productId: 'pet-treat',
+          description: 'Cardamom Dog Biscuits',
+          taxonomies: [{ department: { name: 'Pet Care' } }],
+          items: [{ size: '8 oz', price: { regular: 4.99 } }],
+        },
+        {
+          productId: 'ground-cardamom',
+          description: 'Simple Truth Organic® Ground Cardamom Powder',
+          categories: ['Baking Goods', 'Natural & Organic'],
+          items: [{ size: '1.41 oz', price: { regular: 6.99 } }],
+        },
+        {
+          productId: 'no-categories',
+          description: 'Private Selection® Ground Cardamom Shaker',
+          items: [{ size: '2.01 oz', price: { regular: 6.99 } }],
+        },
+      ],
+    });
+    const response = await handleKrogerProductsRequest(
+      new Request('https://example.test/?searchTerm=cardamom&locationId=01800123'),
+    );
+    const { products } = (await response.json()) as { products: { productId: string }[] };
+    expect(products.map((product) => product.productId)).toEqual([
+      'ground-cardamom',
+      'no-categories',
+    ]);
+  });
+
   it('rejects a missing store or search term', async () => {
     stubKroger(KROGER_PRODUCTS_BODY);
     const missingStore = await handleKrogerProductsRequest(

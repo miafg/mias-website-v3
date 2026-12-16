@@ -1,5 +1,9 @@
 import type { KrogerProduct } from '../../../../shared/apiTypes.js';
 import { KROGER_PRODUCT_RESULT_LIMIT } from '../../config/constants.js';
+import {
+  NON_FOOD_CATEGORY_WORDS,
+  NON_FOOD_PRODUCT_NAME_WORDS,
+} from '../../config/productFilters.js';
 import { fetchFromKroger } from './krogerClient.js';
 
 interface KrogerProductsBody {
@@ -9,6 +13,9 @@ interface KrogerProductsBody {
     brand?: string;
     items?: { size?: string; price?: { regular?: number; promo?: number } }[];
     images?: { perspective?: string; sizes?: { size?: string; url?: string }[] }[];
+    categories?: string[];
+    taxonomies?: { department?: { name?: string }; commodity?: { name?: string } }[];
+    aisleLocations?: { description?: string }[];
   }[];
 }
 
@@ -25,6 +32,27 @@ function findFrontThumbnailUrl(productData: KrogerProductData): string | null {
     frontImage?.sizes?.find((imageSize) => imageSize.size === 'thumbnail') ??
     frontImage?.sizes?.find((imageSize) => imageSize.size === 'small');
   return thumbnail?.url ?? null;
+}
+
+function containsAnyPhrase(text: string, phrases: readonly string[]): boolean {
+  const lowercaseText = ` ${text.toLowerCase().replace(/[^a-z0-9&]+/g, ' ')} `;
+  return phrases.some((phrase) => lowercaseText.includes(` ${phrase} `));
+}
+
+export function isLikelyFoodProduct(productData: KrogerProductData): boolean {
+  const classificationText = [
+    ...(productData.categories ?? []),
+    ...(productData.taxonomies ?? []).flatMap((taxonomy) => [
+      taxonomy.department?.name ?? '',
+      taxonomy.commodity?.name ?? '',
+    ]),
+    ...(productData.aisleLocations ?? []).map((aisleLocation) => aisleLocation.description ?? ''),
+  ].join(' | ');
+
+  return (
+    !containsAnyPhrase(classificationText, NON_FOOD_CATEGORY_WORDS) &&
+    !containsAnyPhrase(productData.description ?? '', NON_FOOD_PRODUCT_NAME_WORDS)
+  );
 }
 
 export function toKrogerProduct(productData: KrogerProductData): KrogerProduct {
@@ -55,7 +83,7 @@ export async function searchKrogerProducts(
     'filter.limit': KROGER_PRODUCT_RESULT_LIMIT,
   });
 
-  const products = (productsBody.data ?? []).map(toKrogerProduct);
+  const products = (productsBody.data ?? []).filter(isLikelyFoodProduct).map(toKrogerProduct);
   return [
     ...products.filter((product) => product.currentPrice !== null),
     ...products.filter((product) => product.currentPrice === null),
