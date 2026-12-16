@@ -4,36 +4,60 @@ import {
 } from '../../constants/calculator';
 import { formatCurrency } from '../../lib/formatCurrency';
 import { isWeightNeededToCompare } from '../../lib/ingredientWeight';
+import { findSelectedKrogerProduct } from '../../lib/krogerProductSelection';
 import type { IngredientCost, IngredientRow, IngredientRowInput } from '../../types/calculator';
+import KrogerProductPicker from './KrogerProductPicker';
 import UnitSelect from './UnitSelect';
 
 interface IngredientTableRowProps {
   ingredient: IngredientRow;
   ingredientCost: IngredientCost | undefined;
+  isStoreSelected: boolean;
   onChange: (changes: Partial<IngredientRowInput>) => void;
+  onNameEditFinished: () => void;
+  onSelectProduct: (productId: string | null) => void;
+  onRestoreKrogerPrice: () => void;
+  onRetryPriceLookup: () => void;
   onRemove: () => void;
 }
 
 export default function IngredientTableRow({
   ingredient,
   ingredientCost,
+  isStoreSelected,
   onChange,
+  onNameEditFinished,
+  onSelectProduct,
+  onRestoreKrogerPrice,
+  onRetryPriceLookup,
   onRemove,
 }: IngredientTableRowProps) {
   const ingredientLabel = ingredient.name || 'this ingredient';
   const isComparedByWeight = isWeightNeededToCompare(ingredient.unit, ingredient.packageUnit);
   const costProblem = ingredientCost?.status === 'unpriced' ? ingredientCost.problem : null;
+  const selectedKrogerProduct = findSelectedKrogerProduct(ingredient);
+  const isShowingUserPrice = ingredient.isPriceEnteredByUser && selectedKrogerProduct !== null;
 
   return (
     <tr>
       <th scope="row">
-        <input
-          className="input ingredient-table__name"
-          aria-label="Ingredient name"
-          value={ingredient.name}
-          placeholder="Ingredient"
-          onChange={(changeEvent) => onChange({ name: changeEvent.target.value })}
-        />
+        <div className="ingredient-table__name-cell">
+          <input
+            className="input ingredient-table__name"
+            aria-label="Ingredient name"
+            value={ingredient.name}
+            placeholder="Ingredient"
+            onChange={(changeEvent) => onChange({ name: changeEvent.target.value })}
+            onBlur={onNameEditFinished}
+          />
+          <KrogerProductPicker
+            ingredient={ingredient}
+            ingredientLabel={ingredientLabel}
+            isStoreSelected={isStoreSelected}
+            onSelectProduct={onSelectProduct}
+            onRetry={onRetryPriceLookup}
+          />
+        </div>
       </th>
       <td>
         <div className="quantity-input">
@@ -84,7 +108,7 @@ export default function IngredientTableRow({
         <div className="price-input">
           <span aria-hidden="true">$</span>
           <input
-            className="input input--number"
+            className={`input input--number${isShowingUserPrice ? ' input--edited' : ''}`}
             inputMode="decimal"
             aria-label={`Package price for ${ingredientLabel}`}
             placeholder="0.00"
@@ -92,6 +116,19 @@ export default function IngredientTableRow({
             onChange={(changeEvent) => onChange({ packagePrice: changeEvent.target.value })}
           />
         </div>
+        {isShowingUserPrice && (
+          <p className="price-note">
+            Your price ·{' '}
+            <button type="button" className="inline-button" onClick={onRestoreKrogerPrice}>
+              use Kroger's
+            </button>
+          </p>
+        )}
+        {!isShowingUserPrice && selectedKrogerProduct?.isOnSale && (
+          <p className="price-note price-note--sale">
+            Sale · reg. {formatCurrency(selectedKrogerProduct.regularPrice)}
+          </p>
+        )}
       </td>
       <td className="ingredient-table__cost">
         {ingredientCost?.status === 'priced'

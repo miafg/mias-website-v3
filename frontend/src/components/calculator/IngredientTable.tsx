@@ -7,7 +7,12 @@ interface IngredientTableProps {
   ingredients: readonly IngredientRow[];
   ingredientCostsById: ReadonlyMap<string, IngredientCost>;
   ingredientsCost: number;
+  isStoreSelected: boolean;
   onUpdateIngredient: (ingredientId: string, changes: Partial<IngredientRowInput>) => void;
+  onIngredientNameEditFinished: (ingredient: IngredientRow) => void;
+  onSelectKrogerProduct: (ingredientId: string, productId: string | null) => void;
+  onRestoreKrogerPrice: (ingredientId: string) => void;
+  onRetryPriceLookup: (ingredient: IngredientRow) => void;
   onRemoveIngredient: (ingredientId: string) => void;
   onAddIngredient: () => void;
 }
@@ -16,13 +21,18 @@ export default function IngredientTable({
   ingredients,
   ingredientCostsById,
   ingredientsCost,
+  isStoreSelected,
   onUpdateIngredient,
+  onIngredientNameEditFinished,
+  onSelectKrogerProduct,
+  onRestoreKrogerPrice,
+  onRetryPriceLookup,
   onRemoveIngredient,
   onAddIngredient,
 }: IngredientTableProps) {
   return (
     <StepCard
-      stepNumber={2}
+      stepNumber={3}
       title="Check ingredients & prices"
       tabTone="salmon"
       headerAction={
@@ -37,14 +47,15 @@ export default function IngredientTable({
     >
       {ingredients.length === 0 ? (
         <p className="empty-state">
-          No ingredients yet. Try the example recipe, or add your first ingredient.
+          No ingredients yet. Paste a recipe and click Get ingredients, try the example, or add
+          ingredients by hand.
         </p>
       ) : (
         <div className="table-scroll">
           <table className="ingredient-table">
             <thead>
               <tr>
-                <th scope="col">Ingredient</th>
+                <th scope="col">Ingredient &amp; Kroger product</th>
                 <th scope="col">Amount used</th>
                 <th scope="col">Package size</th>
                 <th scope="col">Package price</th>
@@ -62,7 +73,12 @@ export default function IngredientTable({
                   key={ingredient.id}
                   ingredient={ingredient}
                   ingredientCost={ingredientCostsById.get(ingredient.id)}
+                  isStoreSelected={isStoreSelected}
                   onChange={(changes) => onUpdateIngredient(ingredient.id, changes)}
+                  onNameEditFinished={() => onIngredientNameEditFinished(ingredient)}
+                  onSelectProduct={(productId) => onSelectKrogerProduct(ingredient.id, productId)}
+                  onRestoreKrogerPrice={() => onRestoreKrogerPrice(ingredient.id)}
+                  onRetryPriceLookup={() => onRetryPriceLookup(ingredient)}
                   onRemove={() => onRemoveIngredient(ingredient.id)}
                 />
               ))}

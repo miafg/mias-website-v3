@@ -12,6 +12,7 @@ const sampleModelOutput = {
       unit: 'cup',
       estimatedGrams: 400,
       groceryProductSearchTerm: 'all purpose flour',
+      preferredBrand: null,
     },
     {
       name: 'Large egg',
@@ -19,6 +20,7 @@ const sampleModelOutput = {
       unit: 'each',
       estimatedGrams: 50,
       groceryProductSearchTerm: 'large eggs',
+      preferredBrand: "Eggland's Best",
     },
   ],
 };
@@ -189,6 +191,7 @@ describe('validateParsedRecipe', () => {
         unit: 'tbsp',
         estimatedGrams: 25,
         groceryProductSearchTerm: 'Sugar',
+        preferredBrand: null,
       },
     ]);
   });

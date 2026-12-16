@@ -1,18 +1,37 @@
+import type { KrogerProduct } from '../../../shared/apiTypes';
 import type { UnitName } from '../../../shared/units';
 
-export interface IngredientRow {
-  id: string;
+export interface IngredientRowInput {
   name: string;
   amount: string;
   unit: UnitName;
   estimatedGrams: string;
-  gramsPerMillilitreOrItem: number | null;
   packageSize: string;
   packageUnit: UnitName;
   packagePrice: string;
+  groceryProductSearchTerm: string;
+  preferredBrand: string;
 }
 
-export type IngredientRowInput = Omit<IngredientRow, 'id' | 'gramsPerMillilitreOrItem'>;
+export type KrogerLookupStatus = 'not-searched' | 'searching' | 'found' | 'no-match' | 'failed';
+
+export interface KrogerLookupState {
+  krogerLookupStatus: KrogerLookupStatus;
+  krogerProducts: KrogerProduct[];
+  selectedKrogerProductId: string | null;
+  isPriceEnteredByUser: boolean;
+}
+
+export interface IngredientRow extends IngredientRowInput, KrogerLookupState {
+  id: string;
+  gramsPerMillilitreOrItem: number | null;
+}
+
+export interface SelectedKrogerStore {
+  zipCode: string;
+  locationId: string;
+  storeName: string;
+}
 
 export type OverheadMode = 'flat' | 'percent';
 

@@ -335,3 +335,14 @@ textarea.input {
   background: var(--color-ink);
   color: var(--color-paper);
 }
+
+.inline-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
