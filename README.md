@@ -70,7 +70,13 @@ All server code lives in `backend/`; each file in `api/` is a thin entry point.
 | `GET /api/health`                                               | Which services are configured (never the secret values)                                                                                                                        |
 | `POST /api/parse-recipe`                                        | Body `{ "recipeText": "..." }`. Returns combined ingredients with amounts, units, estimated grams and a grocery search term. Uses OpenAI (or Claude) with a strict JSON schema |
 | `GET /api/kroger/stores?zipCode=48201`                          | Kroger stores near a ZIP code. Cached for a day                                                                                                                                |
-| `GET /api/kroger/products?searchTerm=flour&locationId=01800123` | Products and prices at one store, priced items first, sale price when on sale. Cached for an hour                                                                              |
+| `GET /api/kroger/products?searchTerm=flour&locationId=01800123` | Up to 10 products and prices at one store, priced items first, sale price when on sale. Cached for an hour                                                                     |
+
+**How the calculator picks a Kroger product** (`frontend/src/lib/krogerProductSelection.ts`): only
+products whose name contains every word of the search count (so "butter" never picks peanut
+butter); if the recipe names a brand, that brand wins; otherwise it picks the product that makes
+the recipe cheapest (lowest price per unit used, not lowest shelf price). Users can switch
+products on any row.
 
 Safeguards: recipes are capped at 8,000 characters; each visitor gets 20 recipe reads and 400 Kroger
 lookups per hour (best-effort, per server instance); errors return friendly messages and never
