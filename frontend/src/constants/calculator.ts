@@ -1,0 +1,72 @@
+import type { BatchSettings, IngredientCostProblem, IngredientRowInput } from '../types/calculator';
+
+export const CALCULATOR_INTRO = {
+  heading: 'What does your recipe really cost?',
+  description:
+    'For home bakers and small makers. Paste a recipe, check the prices, and see the price per item that covers ingredients, your time and overhead.',
+} as const;
+
+export const DEFAULT_BATCH_SETTINGS: BatchSettings = {
+  itemsPerBatch: '',
+  laborHours: '',
+  hourlyRate: '',
+  overheadMode: 'flat',
+  overheadValue: '',
+  markupPercent: 50,
+};
+
+export const MARKUP_SLIDER = { minimum: 0, maximum: 200, step: 5 } as const;
+
+export const EMPTY_INGREDIENT_ROW: IngredientRowInput = {
+  name: '',
+  amount: '',
+  unit: 'cup',
+  estimatedGrams: '',
+  packageSize: '',
+  packageUnit: 'lb',
+  packagePrice: '',
+};
+
+export const INGREDIENT_COST_PROBLEM_LABELS: Record<IngredientCostProblem, string> = {
+  'missing-amount': 'Add info',
+  'missing-package-size': 'Add info',
+  'missing-price': 'Add info',
+  'needs-weight-estimate': 'Add info',
+  'incompatible-units': 'Check units',
+};
+
+export const INGREDIENT_COST_PROBLEM_DESCRIPTIONS: Record<IngredientCostProblem, string> = {
+  'missing-amount': 'Add the amount used',
+  'missing-package-size': 'Add the package size',
+  'missing-price': 'Add a price',
+  'needs-weight-estimate': 'Add the weight in grams to compare with the package',
+  'incompatible-units': "These units can't be compared. Change the package unit.",
+};
+
+export const FREQUENTLY_ASKED_QUESTIONS = [
+  {
+    question: 'Where do the prices come from?',
+    answer:
+      "Kroger's public product data for the store you choose. When an item is on sale, you'll see the sale price with the regular price beside it.",
+  },
+  {
+    question: 'What if I paid a different price?',
+    answer:
+      'Type your price over the one shown. Your number is used for every calculation, and you can switch back at any time.',
+  },
+  {
+    question: 'How do cups become pounds?',
+    answer:
+      'Each ingredient gets an estimated weight (a cup of flour is about 120 grams). Change the grams if your measurement is different, for a more exact cost.',
+  },
+  {
+    question: 'What does break-even mean?',
+    answer:
+      "It's what each item costs you to make: ingredients, your time and overhead. Selling at that price covers your costs with nothing left over. Markup is the profit you add on top.",
+  },
+  {
+    question: 'Do you save my recipe?',
+    answer:
+      'No. Your recipe stays in this browser tab while you use the page. Only your chosen store is remembered on this device.',
+  },
+] as const;

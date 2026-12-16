@@ -4,7 +4,6 @@ import { HOME_SECTION_IDS } from './site';
 export type CardTone = 'orange' | 'salmon' | 'yolk' | 'sage' | 'rice';
 
 export interface ProjectCardContent {
-  number: string;
   kind: string;
   title: string;
   description: string;
@@ -43,7 +42,6 @@ export const WORK_SECTION_CONTENT = {
 
 export const PROJECT_CARDS: readonly ProjectCardContent[] = [
   {
-    number: 'No. 01',
     kind: 'Tool',
     title: 'Recipe cost calculator',
     description:
@@ -53,7 +51,6 @@ export const PROJECT_CARDS: readonly ProjectCardContent[] = [
     link: { label: 'Open the calculator', to: ROUTES.recipeCost },
   },
   {
-    number: 'No. 02',
     kind: 'Project',
     title: 'More cooking soon',
     description: '[Space for your next project or tool]',
