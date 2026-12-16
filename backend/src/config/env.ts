@@ -30,3 +30,21 @@ export function isKrogerConfigured(environment: EnvironmentVariables = process.e
     isVariableSet(environment, 'KROGER_CLIENT_SECRET')
   );
 }
+
+export function getAiApiKey(
+  provider: AiProvider,
+  environment: EnvironmentVariables = process.env,
+): string {
+  const variableName = provider === 'openai' ? 'OPENAI_API_KEY' : 'ANTHROPIC_API_KEY';
+  return environment[variableName]?.trim() ?? '';
+}
+
+export function getKrogerCredentials(environment: EnvironmentVariables = process.env): {
+  clientId: string;
+  clientSecret: string;
+} {
+  return {
+    clientId: environment.KROGER_CLIENT_ID?.trim() ?? '',
+    clientSecret: environment.KROGER_CLIENT_SECRET?.trim() ?? '',
+  };
+}
