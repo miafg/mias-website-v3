@@ -243,3 +243,24 @@ textarea.input {
   font-size: var(--text-small);
   font-weight: 600;
 }
+
+.button__arrow {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.status-badge {
+  padding: 0.1875rem 0.625rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.text-link {
+  align-self: flex-start;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: var(--border-width) solid currentColor;
+}

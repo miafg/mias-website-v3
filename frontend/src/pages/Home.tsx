@@ -1,10 +1,13 @@
+import AboutAndContactSection from '../components/home/AboutAndContactSection';
+import HeroSection from '../components/home/HeroSection';
+import WorkSection from '../components/home/WorkSection';
+
 export default function Home() {
   return (
-    <section className="coming-soon">
-      <h1>
-        Hi, I'm Mia<span className="accent">.</span>
-      </h1>
-      <p>I'm cooking up something good. Check back soon.</p>
-    </section>
+    <div className="home page-width">
+      <HeroSection />
+      <WorkSection />
+      <AboutAndContactSection />
+    </div>
   );
 }
