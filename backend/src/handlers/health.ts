@@ -8,7 +8,7 @@ export function buildHealthReport(
     ok: true,
     aiProvider: getConfiguredAiProvider(environment),
     krogerConfigured: isKrogerConfigured(environment),
-    time: new Date().toISOString(),
+    checkedAt: new Date().toISOString(),
   };
 }
 

@@ -4,5 +4,5 @@ export interface HealthResponse {
   ok: true;
   aiProvider: AiProvider | null;
   krogerConfigured: boolean;
-  time: string;
+  checkedAt: string;
 }

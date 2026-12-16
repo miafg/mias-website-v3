@@ -131,6 +131,9 @@ it updates across the site.
 
 - **Descriptive names.** Every variable and function name says what it holds or does
   (`getConfiguredAiProvider`, `rootElement`), not abbreviations (`env`, `has`, `el`).
+- **No explanatory comments.** File, function and variable names should explain the code on their
+  own. If something needs a comment to be understood, rename it instead. Design notes and
+  how-tos belong in this README, not in code.
 - **Reuse helpers instead of redefining them.** Search for an existing helper before writing
   a new one, and never shadow or duplicate one.
 - **Only extract a helper when it earns it.** A one-line piece of logic used in one place stays

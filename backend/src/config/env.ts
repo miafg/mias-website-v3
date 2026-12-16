@@ -1,5 +1,5 @@
 import type { AiProvider } from '../../../shared/types';
-import { DEFAULT_MODELS } from './constants';
+import { CHEAPEST_MODEL_BY_PROVIDER } from './constants';
 
 type EnvironmentVariables = Record<string, string | undefined>;
 
@@ -21,7 +21,7 @@ export function getAiModelName(
 ): string {
   const modelOverride =
     provider === 'openai' ? environment.OPENAI_MODEL : environment.ANTHROPIC_MODEL;
-  return modelOverride?.trim() || DEFAULT_MODELS[provider];
+  return modelOverride?.trim() || CHEAPEST_MODEL_BY_PROVIDER[provider];
 }
 
 export function isKrogerConfigured(environment: EnvironmentVariables = process.env): boolean {
