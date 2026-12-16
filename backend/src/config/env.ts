@@ -7,7 +7,6 @@ function isVariableSet(environment: EnvironmentVariables, variableName: string):
   return Boolean(environment[variableName]?.trim());
 }
 
-/** OpenAI wins if both keys are set. Returns null when neither is configured. */
 export function getConfiguredAiProvider(
   environment: EnvironmentVariables = process.env,
 ): AiProvider | null {
@@ -16,7 +15,6 @@ export function getConfiguredAiProvider(
   return null;
 }
 
-/** The model to call for a provider: the env override if set, else the cheapest default. */
 export function getAiModelName(
   provider: AiProvider,
   environment: EnvironmentVariables = process.env,

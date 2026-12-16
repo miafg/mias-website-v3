@@ -1,8 +1,3 @@
-/*
- * Design tokens — the single source of truth for the site's look.
- * Change a value here and it updates everywhere.
- * Color roles follow 60/30/10: paper (60) · ink (30) · tomato accent (10).
- */
 :root {
   /* Neutrals */
   --color-paper: #f3f1eb;
@@ -13,11 +8,11 @@
   --color-line: #d8c8b2;
   --color-rule: #f0c6b6;
 
-  /* Accent: main actions only */
+  /* Accent */
   --color-accent: #e5483f;
   --color-accent-strong: #b8322b;
 
-  /* Food colors: tabs, tags, section blocks (always with ink text) */
+  /* Food colors */
   --color-orange: #eb6c3a;
   --color-salmon: #ee937b;
   --color-yolk: #efc73d;

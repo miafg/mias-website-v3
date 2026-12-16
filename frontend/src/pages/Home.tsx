@@ -1,5 +1,3 @@
-// Phase 1 placeholder: proves the build and deploy pipeline.
-// The designed home page replaces this in Phase 3.
 export default function Home() {
   return (
     <main className="placeholder">
