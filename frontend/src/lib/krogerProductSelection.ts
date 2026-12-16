@@ -192,7 +192,14 @@ export function selectKrogerProduct(
 ): IngredientRow {
   const selectedProduct =
     ingredient.krogerProducts.find((product) => product.productId === productId) ?? null;
-  if (!selectedProduct) return { ...ingredient, selectedKrogerProductId: null };
+  if (!selectedProduct) {
+    return {
+      ...ingredient,
+      selectedKrogerProductId: null,
+      packagePrice: '',
+      isPriceEnteredByUser: false,
+    };
+  }
 
   const parsedPackageSize = parsePackageSize(selectedProduct.sizeText);
   const krogerPrice = selectedProduct.currentPrice;

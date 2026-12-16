@@ -236,9 +236,12 @@ describe('selectKrogerProduct and restoreKrogerPrice', () => {
     expect(switchedFlour.packagePrice).toBe('5.49');
   });
 
-  it('clears the selection when the user picks no product', () => {
+  it('clears the selection and the price when the user picks no product', () => {
     const flour = applyKrogerSearchResults(createIngredientRow(flourInput), [buildProduct({})]);
-    expect(selectKrogerProduct(flour, null).selectedKrogerProductId).toBeNull();
+    const flourWithoutProduct = selectKrogerProduct(flour, null);
+    expect(flourWithoutProduct.selectedKrogerProductId).toBeNull();
+    expect(flourWithoutProduct.packagePrice).toBe('');
+    expect(flourWithoutProduct.packageSize).toBe('5');
   });
 
   it("goes back to Kroger's price after the user typed their own", () => {
