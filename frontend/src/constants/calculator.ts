@@ -1,4 +1,4 @@
-import type { BatchSettings, IngredientCostProblem, IngredientRow } from '../types/calculator';
+import type { BatchSettings, IngredientCostProblem, IngredientRowInput } from '../types/calculator';
 
 export const CALCULATOR_INTRO = {
   heading: 'What does your recipe really cost?',
@@ -17,7 +17,7 @@ export const DEFAULT_BATCH_SETTINGS: BatchSettings = {
 
 export const MARKUP_SLIDER = { minimum: 0, maximum: 200, step: 5 } as const;
 
-export const EMPTY_INGREDIENT_ROW: Omit<IngredientRow, 'id'> = {
+export const EMPTY_INGREDIENT_ROW: IngredientRowInput = {
   name: '',
   amount: '',
   unit: 'cup',

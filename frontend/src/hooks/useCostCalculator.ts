@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { DEFAULT_BATCH_SETTINGS, EMPTY_INGREDIENT_ROW } from '../constants/calculator';
 import { calculateBatchTotals, calculateIngredientCost } from '../lib/costMath';
-import type { BatchSettings, IngredientRow } from '../types/calculator';
+import { applyIngredientChanges, createIngredientRow } from '../lib/ingredientWeight';
+import type { BatchSettings, IngredientRow, IngredientRowInput } from '../types/calculator';
 
 export function useCostCalculator() {
   const [ingredients, setIngredients] = useState<IngredientRow[]>([]);
@@ -19,10 +20,10 @@ export function useCostCalculator() {
     [ingredients, batchSettings],
   );
 
-  function updateIngredient(ingredientId: string, changes: Partial<IngredientRow>) {
+  function updateIngredient(ingredientId: string, changes: Partial<IngredientRowInput>) {
     setIngredients((currentIngredients) =>
       currentIngredients.map((ingredient) =>
-        ingredient.id === ingredientId ? { ...ingredient, ...changes } : ingredient,
+        ingredient.id === ingredientId ? applyIngredientChanges(ingredient, changes) : ingredient,
       ),
     );
   }
@@ -30,7 +31,7 @@ export function useCostCalculator() {
   function addEmptyIngredient() {
     setIngredients((currentIngredients) => [
       ...currentIngredients,
-      { ...EMPTY_INGREDIENT_ROW, id: crypto.randomUUID() },
+      createIngredientRow(EMPTY_INGREDIENT_ROW),
     ]);
   }
 
@@ -40,10 +41,8 @@ export function useCostCalculator() {
     );
   }
 
-  function replaceIngredients(newIngredients: readonly Omit<IngredientRow, 'id'>[]) {
-    setIngredients(
-      newIngredients.map((ingredient) => ({ ...ingredient, id: crypto.randomUUID() })),
-    );
+  function replaceIngredients(newIngredients: readonly IngredientRowInput[]) {
+    setIngredients(newIngredients.map(createIngredientRow));
   }
 
   function updateBatchSettings(changes: Partial<BatchSettings>) {

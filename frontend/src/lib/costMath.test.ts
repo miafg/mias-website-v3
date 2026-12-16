@@ -9,6 +9,7 @@ function buildIngredient(overrides: Partial<IngredientRow>): IngredientRow {
     amount: '1',
     unit: 'cup',
     estimatedGrams: '',
+    gramsPerMillilitreOrItem: null,
     packageSize: '1',
     packageUnit: 'cup',
     packagePrice: '1',

@@ -1,5 +1,5 @@
 import { formatCurrency } from '../../lib/formatCurrency';
-import type { IngredientCost, IngredientRow } from '../../types/calculator';
+import type { IngredientCost, IngredientRow, IngredientRowInput } from '../../types/calculator';
 import IngredientTableRow from './IngredientTableRow';
 import StepCard from './StepCard';
 
@@ -7,7 +7,7 @@ interface IngredientTableProps {
   ingredients: readonly IngredientRow[];
   ingredientCostsById: ReadonlyMap<string, IngredientCost>;
   ingredientsCost: number;
-  onUpdateIngredient: (ingredientId: string, changes: Partial<IngredientRow>) => void;
+  onUpdateIngredient: (ingredientId: string, changes: Partial<IngredientRowInput>) => void;
   onRemoveIngredient: (ingredientId: string) => void;
   onAddIngredient: () => void;
 }

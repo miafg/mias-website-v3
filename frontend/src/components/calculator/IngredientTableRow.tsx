@@ -1,16 +1,16 @@
-import { UNIT_DEFINITIONS } from '../../../../shared/units';
 import {
   INGREDIENT_COST_PROBLEM_DESCRIPTIONS,
   INGREDIENT_COST_PROBLEM_LABELS,
 } from '../../constants/calculator';
 import { formatCurrency } from '../../lib/formatCurrency';
-import type { IngredientCost, IngredientRow } from '../../types/calculator';
+import { isWeightNeededToCompare } from '../../lib/ingredientWeight';
+import type { IngredientCost, IngredientRow, IngredientRowInput } from '../../types/calculator';
 import UnitSelect from './UnitSelect';
 
 interface IngredientTableRowProps {
   ingredient: IngredientRow;
   ingredientCost: IngredientCost | undefined;
-  onChange: (changes: Partial<IngredientRow>) => void;
+  onChange: (changes: Partial<IngredientRowInput>) => void;
   onRemove: () => void;
 }
 
@@ -21,9 +21,7 @@ export default function IngredientTableRow({
   onRemove,
 }: IngredientTableRowProps) {
   const ingredientLabel = ingredient.name || 'this ingredient';
-  const isComparedByWeight =
-    UNIT_DEFINITIONS[ingredient.unit].family !== 'mass' &&
-    UNIT_DEFINITIONS[ingredient.packageUnit].family === 'mass';
+  const isComparedByWeight = isWeightNeededToCompare(ingredient.unit, ingredient.packageUnit);
   const costProblem = ingredientCost?.status === 'unpriced' ? ingredientCost.problem : null;
 
   return (
@@ -51,19 +49,20 @@ export default function IngredientTableRow({
             accessibleLabel={`Unit for ${ingredientLabel} amount`}
             onChange={(unit) => onChange({ unit })}
           />
+          {isComparedByWeight && (
+            <span className="weight-equivalent">
+              <span aria-hidden="true">≈</span>
+              <input
+                className="input input--number input--grams"
+                inputMode="decimal"
+                aria-label={`Weight of ${ingredientLabel} used, in grams`}
+                value={ingredient.estimatedGrams}
+                onChange={(changeEvent) => onChange({ estimatedGrams: changeEvent.target.value })}
+              />
+              <span aria-hidden="true">g</span>
+            </span>
+          )}
         </div>
-        {isComparedByWeight && (
-          <label className="weight-estimate">
-            ≈
-            <input
-              className="input input--number input--compact"
-              inputMode="decimal"
-              value={ingredient.estimatedGrams}
-              onChange={(changeEvent) => onChange({ estimatedGrams: changeEvent.target.value })}
-            />
-            grams
-          </label>
-        )}
       </td>
       <td>
         <div className="quantity-input">

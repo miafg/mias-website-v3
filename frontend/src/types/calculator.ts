@@ -6,10 +6,13 @@ export interface IngredientRow {
   amount: string;
   unit: UnitName;
   estimatedGrams: string;
+  gramsPerMillilitreOrItem: number | null;
   packageSize: string;
   packageUnit: UnitName;
   packagePrice: string;
 }
+
+export type IngredientRowInput = Omit<IngredientRow, 'id' | 'gramsPerMillilitreOrItem'>;
 
 export type OverheadMode = 'flat' | 'percent';
 

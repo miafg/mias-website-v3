@@ -1,4 +1,4 @@
-import type { IngredientRow } from '../types/calculator';
+import type { IngredientRowInput } from '../types/calculator';
 
 export const EXAMPLE_RECIPE_TEXT = `For the Tangzhong:
 5 tablespoons water
@@ -29,7 +29,7 @@ For the Syrup and Cardamom Sugar:
 3 tablespoons granulated sugar
 1 teaspoon cardamom seeds`;
 
-export const EXAMPLE_RECIPE_INGREDIENTS: readonly Omit<IngredientRow, 'id'>[] = [
+export const EXAMPLE_RECIPE_INGREDIENTS: readonly IngredientRowInput[] = [
   {
     name: 'All-purpose flour',
     amount: '3.33',
