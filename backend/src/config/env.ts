@@ -1,22 +1,34 @@
 import type { AiProvider } from '../../../shared/types';
 import { DEFAULT_MODELS } from './constants';
 
-type Env = Record<string, string | undefined>;
+type EnvironmentVariables = Record<string, string | undefined>;
 
-const has = (env: Env, key: string) => Boolean(env[key]?.trim());
+function isVariableSet(environment: EnvironmentVariables, variableName: string): boolean {
+  return Boolean(environment[variableName]?.trim());
+}
 
 /** OpenAI wins if both keys are set. Returns null when neither is configured. */
-export function getAiProvider(env: Env = process.env): AiProvider | null {
-  if (has(env, 'OPENAI_API_KEY')) return 'openai';
-  if (has(env, 'ANTHROPIC_API_KEY')) return 'anthropic';
+export function getConfiguredAiProvider(
+  environment: EnvironmentVariables = process.env,
+): AiProvider | null {
+  if (isVariableSet(environment, 'OPENAI_API_KEY')) return 'openai';
+  if (isVariableSet(environment, 'ANTHROPIC_API_KEY')) return 'anthropic';
   return null;
 }
 
-export function getAiModel(provider: AiProvider, env: Env = process.env): string {
-  const override = provider === 'openai' ? env.OPENAI_MODEL : env.ANTHROPIC_MODEL;
-  return override?.trim() || DEFAULT_MODELS[provider];
+/** The model to call for a provider: the env override if set, else the cheapest default. */
+export function getAiModelName(
+  provider: AiProvider,
+  environment: EnvironmentVariables = process.env,
+): string {
+  const modelOverride =
+    provider === 'openai' ? environment.OPENAI_MODEL : environment.ANTHROPIC_MODEL;
+  return modelOverride?.trim() || DEFAULT_MODELS[provider];
 }
 
-export function isKrogerConfigured(env: Env = process.env): boolean {
-  return has(env, 'KROGER_CLIENT_ID') && has(env, 'KROGER_CLIENT_SECRET');
+export function isKrogerConfigured(environment: EnvironmentVariables = process.env): boolean {
+  return (
+    isVariableSet(environment, 'KROGER_CLIENT_ID') &&
+    isVariableSet(environment, 'KROGER_CLIENT_SECRET')
+  );
 }

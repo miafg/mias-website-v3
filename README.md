@@ -15,6 +15,16 @@ assets/     Static files served from the site root (logo, images, favicon).
 
 All colors, fonts and sizes live in `frontend/src/styles/tokens.css`.
 
+## Code conventions
+
+- **Descriptive names.** Every variable and function name says what it holds or does
+  (`getConfiguredAiProvider`, `rootElement`), not abbreviations (`env`, `has`, `el`).
+- **Reuse helpers instead of redefining them.** Search for an existing helper before writing
+  a new one, and never shadow or duplicate one.
+- **Only extract a helper when it earns it.** A one-line piece of logic used in one place stays
+  inline. Extract when it's reused or when it needs a name to be understood.
+- **Constants in their own files** (`backend/src/config/constants.ts`, `frontend/src/constants/`).
+
 ## Local development
 
 ```bash
