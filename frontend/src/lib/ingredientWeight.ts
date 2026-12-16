@@ -1,3 +1,5 @@
+import { estimateGramsFromReference } from '../../../shared/ingredientWeightLookup';
+import type { IngredientWeightReference } from '../../../shared/ingredientWeightTypes';
 import { UNIT_DEFINITIONS, type UnitName } from '../../../shared/units';
 import type { IngredientRow, IngredientRowInput } from '../types/calculator';
 import { parsePositiveNumber } from './numberInput';
@@ -61,7 +63,7 @@ export function createIngredientRow(ingredientInput: IngredientRowInput): Ingred
   };
 }
 
-export function applyIngredientChanges(
+function applyChangesKeepingWeightInSync(
   ingredient: IngredientRow,
   changes: Partial<IngredientRowInput>,
 ): IngredientRow {
@@ -111,4 +113,31 @@ export function applyIngredientChanges(
   }
 
   return updatedIngredient;
+}
+
+export function applyIngredientChanges(
+  ingredient: IngredientRow,
+  changes: Partial<IngredientRowInput>,
+  ingredientWeights: readonly IngredientWeightReference[] = [],
+): IngredientRow {
+  const updatedIngredient = applyChangesKeepingWeightInSync(ingredient, changes);
+  const shouldUseReferenceWeight =
+    changes.name !== undefined || updatedIngredient.gramsPerMillilitreOrItem === null;
+  const amount = parsePositiveNumber(updatedIngredient.amount);
+  if (!shouldUseReferenceWeight || !amount) return updatedIngredient;
+
+  const referenceGrams = estimateGramsFromReference(
+    [updatedIngredient.name],
+    amount,
+    updatedIngredient.unit,
+    ingredientWeights,
+  );
+  if (referenceGrams === null) return updatedIngredient;
+
+  const amountInBaseUnits = getAmountInBaseUnits(updatedIngredient);
+  return {
+    ...updatedIngredient,
+    estimatedGrams: String(Math.round(referenceGrams)),
+    gramsPerMillilitreOrItem: amountInBaseUnits ? referenceGrams / amountInBaseUnits : null,
+  };
 }

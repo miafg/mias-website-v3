@@ -1,3 +1,4 @@
+import { ROUTES } from './routes';
 import type { BatchSettings, IngredientCostProblem, IngredientRowInput } from '../types/calculator';
 
 export const CALCULATOR_INTRO = {
@@ -45,7 +46,13 @@ export const INGREDIENT_COST_PROBLEM_DESCRIPTIONS: Record<IngredientCostProblem,
   'incompatible-units': "These units can't be compared. Change the package unit.",
 };
 
-export const FREQUENTLY_ASKED_QUESTIONS = [
+export interface FrequentlyAskedQuestion {
+  question: string;
+  answer: string;
+  link?: { label: string; to: string };
+}
+
+export const FREQUENTLY_ASKED_QUESTIONS: readonly FrequentlyAskedQuestion[] = [
   {
     question: 'Where do the prices come from?',
     answer:
@@ -59,7 +66,8 @@ export const FREQUENTLY_ASKED_QUESTIONS = [
   {
     question: 'How do cups become pounds?',
     answer:
-      "Each ingredient gets an estimated weight behind the scenes (a cup of flour is about 120 grams), so cups can be priced against a bag sold by the pound. For an exact cost, switch the amount's unit to g or oz and enter your own weight.",
+      "Behind the scenes, each ingredient gets a weight from King Arthur Baking's ingredient weight chart (a cup of flour is 120 grams), or an AI estimate for anything not on the chart. That's how cups are priced against a bag sold by the pound. For an exact cost, switch the amount's unit to g or oz and enter your own weight.",
+    link: { label: 'See the ingredient weight chart', to: ROUTES.ingredientWeights },
   },
   {
     question: 'What does break-even mean?',
@@ -71,4 +79,4 @@ export const FREQUENTLY_ASKED_QUESTIONS = [
     answer:
       'No. Your recipe stays in this browser tab while you use the page. Only your chosen store is remembered on this device.',
   },
-] as const;
+];

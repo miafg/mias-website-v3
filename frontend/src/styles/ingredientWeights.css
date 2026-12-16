@@ -1,0 +1,93 @@
+.weights-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.weights-page__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  max-width: 52rem;
+}
+
+.weights-page__description {
+  font-size: var(--text-lead);
+  color: var(--color-ink-soft);
+}
+
+.weights-page__source {
+  font-size: var(--text-small);
+  color: var(--color-ink-soft);
+}
+
+.weights-page__search {
+  max-width: 24rem;
+}
+
+.weights-page__group-heading {
+  margin: 0;
+  font-size: var(--text-card-title);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.weights-page__group .table-scroll {
+  margin: 0;
+  padding: var(--space-xs) var(--space-md) var(--space-md);
+}
+
+.weights-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.weights-table__ingredient-column {
+  width: 40%;
+}
+
+.weights-table th,
+.weights-table td {
+  padding: 0.625rem var(--space-xs);
+  text-align: left;
+}
+
+.weights-table thead th {
+  font-size: var(--text-small);
+  border-bottom: var(--border-width) solid var(--color-ink);
+}
+
+.weights-table tbody th {
+  font-weight: 600;
+}
+
+.weights-table tbody th,
+.weights-table tbody td {
+  border-bottom: 1px solid var(--color-line-soft);
+}
+
+.weights-table tbody tr:last-child th,
+.weights-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.weights-table__grams {
+  font-weight: 700;
+}
+
+.weights-page__footer {
+  color: var(--color-ink-soft);
+}
+
+@media (max-width: 40rem) {
+  .weights-table__per-cup {
+    display: none;
+  }
+
+  .weights-table th,
+  .weights-table td {
+    font-size: var(--text-small);
+  }
+}

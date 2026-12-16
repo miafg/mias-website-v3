@@ -8,9 +8,10 @@ import {
   restoreKrogerPrice,
   selectKrogerProduct,
 } from '../lib/krogerProductSelection';
+import type { IngredientWeightReference } from '../../../shared/ingredientWeightTypes';
 import type { BatchSettings, IngredientRow, IngredientRowInput } from '../types/calculator';
 
-export function useCostCalculator() {
+export function useCostCalculator(ingredientWeights: readonly IngredientWeightReference[]) {
   const [ingredients, setIngredients] = useState<IngredientRow[]>([]);
   const [batchSettings, setBatchSettings] = useState<BatchSettings>(DEFAULT_BATCH_SETTINGS);
 
@@ -38,7 +39,9 @@ export function useCostCalculator() {
   }
 
   function updateIngredient(ingredientId: string, changes: Partial<IngredientRowInput>) {
-    transformIngredient(ingredientId, (ingredient) => applyIngredientChanges(ingredient, changes));
+    transformIngredient(ingredientId, (ingredient) =>
+      applyIngredientChanges(ingredient, changes, ingredientWeights),
+    );
   }
 
   function addEmptyIngredient() {

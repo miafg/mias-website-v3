@@ -67,4 +67,31 @@ describe('applyIngredientChanges', () => {
     const flour = createIngredientRow(flourInput);
     expect(applyIngredientChanges(flour, { packagePrice: '3.00' }).packagePrice).toBe('3.00');
   });
+
+  it('fills in the weight from the reference chart when a hand-added ingredient is named', () => {
+    const referenceWeights = [
+      {
+        ingredient: 'Brown sugar (light or dark, packed)',
+        category: 'Sugars & syrups' as const,
+        referenceAmount: 1,
+        referenceUnit: 'cup' as const,
+        referenceGrams: 213,
+        matchPhrases: ['brown sugar'],
+      },
+    ];
+    const blankRow = createIngredientRow({
+      ...flourInput,
+      name: '',
+      amount: '0.25',
+      estimatedGrams: '',
+    });
+    const namedRow = applyIngredientChanges(
+      blankRow,
+      { name: 'Light brown sugar' },
+      referenceWeights,
+    );
+    expect(namedRow.estimatedGrams).toBe('53');
+    const doubledRow = applyIngredientChanges(namedRow, { amount: '0.5' }, referenceWeights);
+    expect(doubledRow.estimatedGrams).toBe('107');
+  });
 });

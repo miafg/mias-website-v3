@@ -31,4 +31,5 @@ export const RATE_LIMITS = {
 export const RESPONSE_CACHE_SECONDS = {
   krogerStores: 24 * 60 * 60,
   krogerProducts: 60 * 60,
+  ingredientWeights: 24 * 60 * 60,
 } as const;

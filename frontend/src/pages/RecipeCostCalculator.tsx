@@ -10,6 +10,7 @@ import { CALCULATOR_INTRO } from '../constants/calculator';
 import { EXAMPLE_RECIPE_INGREDIENTS, EXAMPLE_RECIPE_TEXT } from '../constants/exampleRecipe';
 import { STORAGE_KEYS } from '../constants/storageKeys';
 import { useCostCalculator } from '../hooks/useCostCalculator';
+import { useIngredientWeights } from '../hooks/useIngredientWeights';
 import { useIsElementOnScreen } from '../hooks/useIsElementOnScreen';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { ApiRequestError, readRecipeIngredients } from '../lib/apiClient';
@@ -17,7 +18,10 @@ import { toIngredientRowInput } from '../lib/krogerProductSelection';
 import type { IngredientRow, IngredientRowInput, SelectedKrogerStore } from '../types/calculator';
 
 export default function RecipeCostCalculator() {
-  const calculator = useCostCalculator();
+  const ingredientWeightsState = useIngredientWeights();
+  const calculator = useCostCalculator(
+    ingredientWeightsState.status === 'loaded' ? ingredientWeightsState.data.ingredientWeights : [],
+  );
   const [recipeText, setRecipeText] = useState('');
   const [isReadingRecipe, setIsReadingRecipe] = useState(false);
   const [recipeErrorMessage, setRecipeErrorMessage] = useState<string | null>(null);

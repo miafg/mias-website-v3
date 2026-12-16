@@ -6,6 +6,7 @@ import type {
   KrogerStoresResponse,
   ParseRecipeResponse,
 } from '../../../shared/apiTypes';
+import type { IngredientWeightsResponse } from '../../../shared/ingredientWeightTypes';
 import { API_ROUTES } from '../constants/apiRoutes';
 
 const FALLBACK_ERROR_MESSAGE = 'Something went wrong. Please try again.';
@@ -56,4 +57,8 @@ export async function searchKrogerProducts(
     `${API_ROUTES.krogerProducts}?${searchParameters}`,
   );
   return products;
+}
+
+export function getIngredientWeights(): Promise<IngredientWeightsResponse> {
+  return requestJson<IngredientWeightsResponse>(API_ROUTES.ingredientWeights);
 }

@@ -51,6 +51,13 @@ export const PROJECT_CARDS: readonly ProjectCardContent[] = [
     link: { label: 'Open the calculator', to: ROUTES.recipeCost },
   },
   {
+    kind: 'Tool',
+    title: 'Baking ingredient weights',
+    description: 'How much a cup of flour, sugar or butter weighs, in grams and ounces.',
+    tabTone: 'sage',
+    link: { label: 'See the chart', to: ROUTES.ingredientWeights },
+  },
+  {
     kind: 'Project',
     title: 'More cooking soon',
     description: '[Space for your next project or tool]',
