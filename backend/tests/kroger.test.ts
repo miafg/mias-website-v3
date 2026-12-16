@@ -49,7 +49,7 @@ function stubKroger(dataBody: unknown) {
 beforeEach(() => {
   resetRateLimitsForTests();
   clearKrogerTokenForTests();
-  vi.stubEnv('KROGER_CLIENT_ID', 'client-id');
+  vi.stubEnv('KROGER_ACCOUNT_ID', 'client-id');
   vi.stubEnv('KROGER_CLIENT_SECRET', 'client-secret');
 });
 

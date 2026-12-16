@@ -50,9 +50,9 @@ function stubOpenAiReturning(modelOutput: unknown, status = 'completed') {
 
 beforeEach(() => {
   resetRateLimitsForTests();
-  vi.stubEnv('OPENAI_API_KEY', 'test-openai-key');
+  vi.stubEnv('OPEN_AI_API_KEY', 'test-openai-key');
   vi.stubEnv('ANTHROPIC_API_KEY', '');
-  vi.stubEnv('OPENAI_MODEL', '');
+  vi.stubEnv('OPEN_AI_MODEL', '');
 });
 
 afterEach(() => {
@@ -80,7 +80,7 @@ describe('POST /api/parse-recipe', () => {
   });
 
   it('uses Claude when only an Anthropic key is set', async () => {
-    vi.stubEnv('OPENAI_API_KEY', '');
+    vi.stubEnv('OPEN_AI_API_KEY', '');
     vi.stubEnv('ANTHROPIC_API_KEY', 'test-anthropic-key');
     const fakeFetch = vi.fn(async () =>
       Response.json({
@@ -113,7 +113,7 @@ describe('POST /api/parse-recipe', () => {
   });
 
   it('reports that reading is not set up when no AI key exists', async () => {
-    vi.stubEnv('OPENAI_API_KEY', '');
+    vi.stubEnv('OPEN_AI_API_KEY', '');
     const response = await handleParseRecipeRequest(buildParseRequest({ recipeText: '1 egg' }));
     expect(response.status).toBe(503);
   });

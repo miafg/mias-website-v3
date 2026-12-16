@@ -52,11 +52,11 @@ deployment, and choose **Promote to Production** (or revert the commit on `main`
 Set these in Vercel for both **Production** and **Preview**. A change only takes effect on the
 next deployment, so redeploy after editing them.
 
-| Name                                       | Used for                                                           |
-| ------------------------------------------ | ------------------------------------------------------------------ |
-| `OPENAI_API_KEY` (or `ANTHROPIC_API_KEY`)  | Reading recipe text into ingredients. Set one.                     |
-| `OPENAI_MODEL` / `ANTHROPIC_MODEL`         | Optional. Overrides the default (cheapest) model.                  |
-| `KROGER_CLIENT_ID`, `KROGER_CLIENT_SECRET` | Kroger store and product prices. The app needs the Products scope. |
+| Name                                        | Used for                                                                                                |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `OPEN_AI_API_KEY` (or `ANTHROPIC_API_KEY`)  | Reading recipe text into ingredients. Set one.                                                          |
+| `OPEN_AI_MODEL` / `ANTHROPIC_MODEL`         | Optional. Overrides the default (cheapest) model.                                                       |
+| `KROGER_ACCOUNT_ID`, `KROGER_CLIENT_SECRET` | Kroger app Client ID and Client Secret, for store and product prices. The app needs the Products scope. |
 
 To check a deployment's configuration, open `<deployment-url>/api/health`. It reports which
 AI provider is configured and whether Kroger is set up, never the secret values.
