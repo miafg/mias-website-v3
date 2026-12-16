@@ -34,6 +34,10 @@ export function createIngredientRow(ingredientInput: IngredientRowInput): Ingred
     ...ingredientInput,
     id: crypto.randomUUID(),
     gramsPerMillilitreOrItem: deriveGramsPerMillilitreOrItem(ingredientInput),
+    krogerLookupStatus: 'not-searched',
+    krogerProducts: [],
+    selectedKrogerProductId: null,
+    isPriceEnteredByUser: false,
   };
 }
 
@@ -42,6 +46,11 @@ export function applyIngredientChanges(
   changes: Partial<IngredientRowInput>,
 ): IngredientRow {
   const updatedIngredient: IngredientRow = { ...ingredient, ...changes };
+  if (changes.packagePrice !== undefined) updatedIngredient.isPriceEnteredByUser = true;
+  if (changes.name !== undefined) {
+    updatedIngredient.groceryProductSearchTerm = changes.name;
+    updatedIngredient.krogerLookupStatus = 'not-searched';
+  }
   const gramsPerMillilitreOrItem = ingredient.gramsPerMillilitreOrItem;
   const isUnitChange = changes.unit !== undefined && changes.unit !== ingredient.unit;
 

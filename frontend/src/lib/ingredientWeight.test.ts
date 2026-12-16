@@ -10,6 +10,8 @@ const flourInput: IngredientRowInput = {
   packageSize: '5',
   packageUnit: 'lb',
   packagePrice: '',
+  groceryProductSearchTerm: 'all purpose flour',
+  preferredBrand: '',
 };
 
 describe('applyIngredientChanges', () => {

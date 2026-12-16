@@ -1,7 +1,13 @@
 import { useMemo, useState } from 'react';
 import { DEFAULT_BATCH_SETTINGS, EMPTY_INGREDIENT_ROW } from '../constants/calculator';
+import { searchKrogerProducts } from '../lib/apiClient';
 import { calculateBatchTotals, calculateIngredientCost } from '../lib/costMath';
 import { applyIngredientChanges, createIngredientRow } from '../lib/ingredientWeight';
+import {
+  applyKrogerSearchResults,
+  restoreKrogerPrice,
+  selectKrogerProduct,
+} from '../lib/krogerProductSelection';
 import type { BatchSettings, IngredientRow, IngredientRowInput } from '../types/calculator';
 
 export function useCostCalculator() {
@@ -20,12 +26,19 @@ export function useCostCalculator() {
     [ingredients, batchSettings],
   );
 
-  function updateIngredient(ingredientId: string, changes: Partial<IngredientRowInput>) {
+  function transformIngredient(
+    ingredientId: string,
+    transform: (ingredient: IngredientRow) => IngredientRow,
+  ) {
     setIngredients((currentIngredients) =>
       currentIngredients.map((ingredient) =>
-        ingredient.id === ingredientId ? applyIngredientChanges(ingredient, changes) : ingredient,
+        ingredient.id === ingredientId ? transform(ingredient) : ingredient,
       ),
     );
+  }
+
+  function updateIngredient(ingredientId: string, changes: Partial<IngredientRowInput>) {
+    transformIngredient(ingredientId, (ingredient) => applyIngredientChanges(ingredient, changes));
   }
 
   function addEmptyIngredient() {
@@ -41,8 +54,42 @@ export function useCostCalculator() {
     );
   }
 
-  function replaceIngredients(newIngredients: readonly IngredientRowInput[]) {
-    setIngredients(newIngredients.map(createIngredientRow));
+  function replaceIngredients(newIngredients: readonly IngredientRowInput[]): IngredientRow[] {
+    const createdIngredients = newIngredients.map(createIngredientRow);
+    setIngredients(createdIngredients);
+    return createdIngredients;
+  }
+
+  function lookUpKrogerPrices(ingredientsToPrice: readonly IngredientRow[], locationId: string) {
+    for (const ingredient of ingredientsToPrice) {
+      const searchTerm = (ingredient.groceryProductSearchTerm || ingredient.name).trim();
+      if (searchTerm.length < 2) continue;
+
+      transformIngredient(ingredient.id, (currentIngredient) => ({
+        ...currentIngredient,
+        krogerLookupStatus: 'searching',
+      }));
+      searchKrogerProducts(searchTerm, locationId)
+        .then((products) =>
+          transformIngredient(ingredient.id, (currentIngredient) =>
+            applyKrogerSearchResults(currentIngredient, products),
+          ),
+        )
+        .catch(() =>
+          transformIngredient(ingredient.id, (currentIngredient) => ({
+            ...currentIngredient,
+            krogerLookupStatus: 'failed',
+          })),
+        );
+    }
+  }
+
+  function chooseKrogerProduct(ingredientId: string, productId: string | null) {
+    transformIngredient(ingredientId, (ingredient) => selectKrogerProduct(ingredient, productId));
+  }
+
+  function restoreKrogerPriceFor(ingredientId: string) {
+    transformIngredient(ingredientId, restoreKrogerPrice);
   }
 
   function updateBatchSettings(changes: Partial<BatchSettings>) {
@@ -58,6 +105,9 @@ export function useCostCalculator() {
     addEmptyIngredient,
     removeIngredient,
     replaceIngredients,
+    lookUpKrogerPrices,
+    chooseKrogerProduct,
+    restoreKrogerPriceFor,
     updateBatchSettings,
   };
 }

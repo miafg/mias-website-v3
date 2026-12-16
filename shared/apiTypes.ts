@@ -21,6 +21,7 @@ export interface ParsedIngredient {
   unit: UnitName;
   estimatedGrams: number | null;
   groceryProductSearchTerm: string;
+  preferredBrand: string | null;
 }
 
 export interface ParseRecipeResponse {

@@ -1,0 +1,187 @@
+import { describe, expect, it } from 'vitest';
+import type { KrogerProduct } from '../../../shared/apiTypes';
+import type { IngredientRowInput } from '../types/calculator';
+import { applyIngredientChanges, createIngredientRow } from './ingredientWeight';
+import {
+  applyKrogerSearchResults,
+  chooseBestKrogerProduct,
+  describeKrogerProduct,
+  restoreKrogerPrice,
+  selectKrogerProduct,
+  toIngredientRowInput,
+} from './krogerProductSelection';
+
+const flourInput: IngredientRowInput = {
+  name: 'All-purpose flour',
+  amount: '3.33',
+  unit: 'cup',
+  estimatedGrams: '400',
+  packageSize: '',
+  packageUnit: 'lb',
+  packagePrice: '',
+  groceryProductSearchTerm: 'all purpose flour',
+  preferredBrand: '',
+};
+
+function buildProduct(overrides: Partial<KrogerProduct>): KrogerProduct {
+  return {
+    productId: 'flour-5lb',
+    description: 'Kroger All Purpose Flour',
+    brand: 'Kroger',
+    sizeText: '5 lb',
+    currentPrice: 2.99,
+    regularPrice: 3.29,
+    isOnSale: true,
+    imageUrl: null,
+    ...overrides,
+  };
+}
+
+describe('chooseBestKrogerProduct', () => {
+  const smallBag = buildProduct({ productId: 'small-bag', sizeText: '2 lb', currentPrice: 2.49 });
+  const largeBag = buildProduct({ productId: 'large-bag', sizeText: '5 lb', currentPrice: 3.29 });
+  const premiumBag = buildProduct({
+    productId: 'king-arthur',
+    brand: 'King Arthur',
+    description: 'King Arthur Unbleached All Purpose Flour',
+    sizeText: '5 lb',
+    currentPrice: 6.99,
+  });
+
+  it('picks the product that makes the recipe cheapest, not the lowest shelf price', () => {
+    const flour = createIngredientRow(flourInput);
+    expect(chooseBestKrogerProduct(flour, [smallBag, premiumBag, largeBag])?.productId).toBe(
+      'large-bag',
+    );
+  });
+
+  it('prefers the brand named in the recipe even when it costs more', () => {
+    const flour = createIngredientRow({
+      ...flourInput,
+      preferredBrand: 'King Arthur',
+      groceryProductSearchTerm: 'king arthur all purpose flour',
+    });
+    expect(chooseBestKrogerProduct(flour, [smallBag, largeBag, premiumBag])?.productId).toBe(
+      'king-arthur',
+    );
+  });
+
+  it('falls back to the cheapest option when the preferred brand is not sold there', () => {
+    const flour = createIngredientRow({ ...flourInput, preferredBrand: 'Bob’s Red Mill' });
+    expect(chooseBestKrogerProduct(flour, [smallBag, largeBag])?.productId).toBe('large-bag');
+  });
+
+  it('ignores cheaper products that are not what the recipe asked for', () => {
+    const butter = createIngredientRow({
+      ...flourInput,
+      name: 'Unsalted butter',
+      amount: '1',
+      unit: 'lb',
+      estimatedGrams: '',
+      groceryProductSearchTerm: 'unsalted butter',
+    });
+    const peanutButter = buildProduct({
+      productId: 'peanut-butter',
+      brand: 'Jif',
+      description: 'Jif Creamy Peanut Butter',
+      sizeText: '40 oz',
+      currentPrice: 4.99,
+    });
+    const realButter = buildProduct({
+      productId: 'unsalted-butter',
+      brand: 'Kroger',
+      description: 'Kroger Unsalted Butter Sticks',
+      sizeText: '16 oz',
+      currentPrice: 4.79,
+    });
+    expect(chooseBestKrogerProduct(butter, [peanutButter, realButter])?.productId).toBe(
+      'unsalted-butter',
+    );
+  });
+
+  it('uses the shelf price when no package size can be read', () => {
+    const flour = createIngredientRow(flourInput);
+    const products = [
+      buildProduct({ productId: 'pricier', sizeText: null, currentPrice: 4 }),
+      buildProduct({ productId: 'cheaper', sizeText: null, currentPrice: 3 }),
+    ];
+    expect(chooseBestKrogerProduct(flour, products)?.productId).toBe('cheaper');
+  });
+});
+
+describe('applyKrogerSearchResults', () => {
+  it('selects the best priced product and fills package size and price', () => {
+    const flour = createIngredientRow(flourInput);
+    const updatedFlour = applyKrogerSearchResults(flour, [
+      buildProduct({ productId: 'no-price', currentPrice: null, sizeText: '2 lb' }),
+      buildProduct({}),
+    ]);
+    expect(updatedFlour.krogerLookupStatus).toBe('found');
+    expect(updatedFlour.selectedKrogerProductId).toBe('flour-5lb');
+    expect(updatedFlour.packageSize).toBe('5');
+    expect(updatedFlour.packageUnit).toBe('lb');
+    expect(updatedFlour.packagePrice).toBe('2.99');
+  });
+
+  it('marks the ingredient as having no match when Kroger returns nothing', () => {
+    const updatedFlour = applyKrogerSearchResults(createIngredientRow(flourInput), []);
+    expect(updatedFlour.krogerLookupStatus).toBe('no-match');
+    expect(updatedFlour.selectedKrogerProductId).toBeNull();
+  });
+
+  it('keeps a price the user typed when products load or change', () => {
+    const flourWithUserPrice = applyIngredientChanges(createIngredientRow(flourInput), {
+      packagePrice: '4.50',
+    });
+    const updatedFlour = applyKrogerSearchResults(flourWithUserPrice, [buildProduct({})]);
+    expect(updatedFlour.packagePrice).toBe('4.50');
+    expect(updatedFlour.packageSize).toBe('5');
+  });
+});
+
+describe('selectKrogerProduct and restoreKrogerPrice', () => {
+  it('switches to another product and its package size', () => {
+    const flour = applyKrogerSearchResults(createIngredientRow(flourInput), [
+      buildProduct({}),
+      buildProduct({ productId: 'flour-10lb', sizeText: '10 lb', currentPrice: 5.49 }),
+    ]);
+    const switchedFlour = selectKrogerProduct(flour, 'flour-10lb');
+    expect(switchedFlour.packageSize).toBe('10');
+    expect(switchedFlour.packagePrice).toBe('5.49');
+  });
+
+  it('clears the selection when the user picks no product', () => {
+    const flour = applyKrogerSearchResults(createIngredientRow(flourInput), [buildProduct({})]);
+    expect(selectKrogerProduct(flour, null).selectedKrogerProductId).toBeNull();
+  });
+
+  it("goes back to Kroger's price after the user typed their own", () => {
+    const flour = applyKrogerSearchResults(createIngredientRow(flourInput), [buildProduct({})]);
+    const flourWithUserPrice = applyIngredientChanges(flour, { packagePrice: '4.50' });
+    const restoredFlour = restoreKrogerPrice(flourWithUserPrice);
+    expect(restoredFlour.packagePrice).toBe('2.99');
+    expect(restoredFlour.isPriceEnteredByUser).toBe(false);
+  });
+});
+
+describe('toIngredientRowInput', () => {
+  it('turns a parsed ingredient into a row with a sensible package unit guess', () => {
+    expect(
+      toIngredientRowInput({
+        name: 'Large egg',
+        amount: 1,
+        unit: 'each',
+        estimatedGrams: 50.4,
+        groceryProductSearchTerm: 'large eggs',
+        preferredBrand: null,
+      }),
+    ).toMatchObject({ amount: '1', estimatedGrams: '50', packageUnit: 'each' });
+  });
+});
+
+describe('describeKrogerProduct', () => {
+  it('lists the description, size and price', () => {
+    expect(describeKrogerProduct(buildProduct({}))).toBe('Kroger All Purpose Flour · 5 lb · $2.99');
+    expect(describeKrogerProduct(buildProduct({ currentPrice: null }))).toContain('no price');
+  });
+});

@@ -115,10 +115,13 @@
   min-width: 0;
 }
 
+.ingredient-table select.input {
+  padding-right: calc(var(--select-chevron-inset) + 1.25rem);
+}
+
 .ingredient-table select.input--unit {
   width: auto;
   padding-left: 0.625rem;
-  padding-right: calc(var(--select-chevron-inset) + 1.25rem);
 }
 
 .weight-equivalent {
@@ -391,4 +394,70 @@
 .sticky-results-bar__link {
   font-size: 0.8125rem;
   font-weight: 600;
+}
+
+.store-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-md);
+}
+
+.store-picker__zip {
+  flex: 0 1 18rem;
+}
+
+.store-picker__zip-row {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.store-picker__zip-row .input {
+  width: 7rem;
+}
+
+.store-picker__store {
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+
+.ingredient-table__name-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.product-picker__select {
+  width: 100%;
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+}
+
+.ingredient-table .product-picker__select {
+  min-height: 2rem;
+  font-size: 0.75rem;
+}
+
+.product-picker__status {
+  max-width: 17rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+}
+
+.product-picker__status--problem {
+  color: var(--color-accent-strong);
+}
+
+.price-note {
+  margin-top: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+}
+
+.price-note--sale {
+  color: var(--color-ink);
+  font-weight: 700;
 }

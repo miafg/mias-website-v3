@@ -25,6 +25,8 @@ export const EMPTY_INGREDIENT_ROW: IngredientRowInput = {
   packageSize: '',
   packageUnit: 'lb',
   packagePrice: '',
+  groceryProductSearchTerm: '',
+  preferredBrand: '',
 };
 
 export const INGREDIENT_COST_PROBLEM_LABELS: Record<IngredientCostProblem, string> = {
@@ -47,7 +49,7 @@ export const FREQUENTLY_ASKED_QUESTIONS = [
   {
     question: 'Where do the prices come from?',
     answer:
-      "Kroger's public product data for the store you choose. When an item is on sale, you'll see the sale price with the regular price beside it.",
+      "Kroger's public product data for the store you choose. For each ingredient we pick the brand your recipe names, or else the option that makes your recipe cheapest. You can switch products anytime, and sale prices show the regular price too.",
   },
   {
     question: 'What if I paid a different price?',
