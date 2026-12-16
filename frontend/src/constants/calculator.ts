@@ -28,7 +28,15 @@ export const EMPTY_INGREDIENT_ROW: Omit<IngredientRow, 'id'> = {
   packagePrice: '',
 };
 
-export const INGREDIENT_COST_PROBLEM_MESSAGES: Record<IngredientCostProblem, string> = {
+export const INGREDIENT_COST_PROBLEM_LABELS: Record<IngredientCostProblem, string> = {
+  'missing-amount': 'Add info',
+  'missing-package-size': 'Add info',
+  'missing-price': 'Add info',
+  'needs-weight-estimate': 'Add info',
+  'incompatible-units': 'Check units',
+};
+
+export const INGREDIENT_COST_PROBLEM_DESCRIPTIONS: Record<IngredientCostProblem, string> = {
   'missing-amount': 'Add the amount used',
   'missing-package-size': 'Add the package size',
   'missing-price': 'Add a price',

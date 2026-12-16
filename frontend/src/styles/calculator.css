@@ -139,6 +139,7 @@
 }
 
 .ingredient-table__cost {
+  width: 6rem;
   text-align: right;
   white-space: nowrap;
 }
@@ -150,10 +151,9 @@
 }
 
 .ingredient-table__problem {
-  display: inline-block;
-  max-width: 9rem;
-  white-space: normal;
+  position: relative;
   font-size: 0.75rem;
+  cursor: help;
   font-weight: 600;
   line-height: 1.3;
   color: var(--color-accent-strong);

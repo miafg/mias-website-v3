@@ -1,5 +1,8 @@
 import { UNIT_DEFINITIONS } from '../../../../shared/units';
-import { INGREDIENT_COST_PROBLEM_MESSAGES } from '../../constants/calculator';
+import {
+  INGREDIENT_COST_PROBLEM_DESCRIPTIONS,
+  INGREDIENT_COST_PROBLEM_LABELS,
+} from '../../constants/calculator';
 import { formatCurrency } from '../../lib/formatCurrency';
 import type { IngredientCost, IngredientRow } from '../../types/calculator';
 import UnitSelect from './UnitSelect';
@@ -21,10 +24,7 @@ export default function IngredientTableRow({
   const isComparedByWeight =
     UNIT_DEFINITIONS[ingredient.unit].family !== 'mass' &&
     UNIT_DEFINITIONS[ingredient.packageUnit].family === 'mass';
-  const problemMessage =
-    ingredientCost?.status === 'unpriced'
-      ? INGREDIENT_COST_PROBLEM_MESSAGES[ingredientCost.problem]
-      : null;
+  const costProblem = ingredientCost?.status === 'unpriced' ? ingredientCost.problem : null;
 
   return (
     <tr>
@@ -95,11 +95,19 @@ export default function IngredientTableRow({
         </div>
       </td>
       <td className="ingredient-table__cost">
-        {ingredientCost?.status === 'priced' ? (
-          formatCurrency(ingredientCost.cost)
-        ) : (
-          <span className="ingredient-table__problem">{problemMessage}</span>
-        )}
+        {ingredientCost?.status === 'priced'
+          ? formatCurrency(ingredientCost.cost)
+          : costProblem && (
+              <span
+                className="ingredient-table__problem"
+                title={INGREDIENT_COST_PROBLEM_DESCRIPTIONS[costProblem]}
+              >
+                {INGREDIENT_COST_PROBLEM_LABELS[costProblem]}
+                <span className="visually-hidden">
+                  : {INGREDIENT_COST_PROBLEM_DESCRIPTIONS[costProblem]}
+                </span>
+              </span>
+            )}
       </td>
       <td className="ingredient-table__remove">
         <button
