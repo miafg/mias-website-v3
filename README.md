@@ -27,14 +27,22 @@ Vercel reads its build settings from `vercel.json` (Vite framework, `npm run bui
 
 ### How to deploy
 
-Deploys happen automatically from GitHub; there is no manual deploy step.
+Deploys happen automatically from GitHub; there is no manual deploy step. There are two
+long-lived branches:
 
-1. **Create a branch** and push your changes.
-2. **Open a pull request** into `main`. Vercel builds a **preview deployment** and posts its
-   link on the PR. This is the test environment: check your change there.
-   Preview links are private by default, so log in to Vercel to view them.
-3. **Merge the PR into `main`.** Vercel builds and deploys to production at
-   miafroehlinggallier.com, usually within a minute or two.
+| Branch    | Deploys to                                                                   |
+| --------- | ---------------------------------------------------------------------------- |
+| `main`    | **Production**: miafroehlinggallier.com                                      |
+| `develop` | **Staging preview**: https://mias-website-v3-git-develop-mia-328e.vercel.app |
+
+1. **Create a branch from `develop`** and push your changes.
+2. **Open a pull request into `develop`.** Vercel builds a **preview deployment** for the PR
+   and posts its link there. Check your change on that link.
+3. **Merge the PR into `develop`.** The staging preview updates with everything merged so far.
+4. **To release,** open a pull request from `develop` into `main` and merge it. Vercel deploys
+   to production, usually within a minute or two.
+
+Preview links are private by default, so log in to Vercel to view them.
 
 To **roll back**, open the Vercel project → **Deployments**, pick an earlier production
 deployment, and choose **Promote to Production** (or revert the commit on `main`).
