@@ -21,7 +21,6 @@ export default function RecipeCostCalculator() {
   return (
     <div className="calculator page-width">
       <header className="calculator__intro">
-        <span className="tag tone-salmon">{CALCULATOR_INTRO.tagLabel}</span>
         <h1>{CALCULATOR_INTRO.heading}</h1>
         <p className="calculator__description">{CALCULATOR_INTRO.description}</p>
       </header>

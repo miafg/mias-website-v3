@@ -1,7 +1,6 @@
 import type { BatchSettings, IngredientCostProblem, IngredientRow } from '../types/calculator';
 
 export const CALCULATOR_INTRO = {
-  tagLabel: 'Tool',
   heading: 'What does your recipe really cost?',
   description:
     'For home bakers and small makers. Paste a recipe, check the prices, and see the price per item that covers ingredients, your time and overhead.',
