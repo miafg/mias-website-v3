@@ -77,11 +77,17 @@ anything Kroger files under a non-food category or department (beauty, household
 or whose name contains words like "body wash" or "supplement". Products without category data are
 kept unless their name matches.
 
-**How the calculator picks a Kroger product** (`frontend/src/lib/krogerProductSelection.ts`): only
-products whose name contains every word of the search count (so "butter" never picks peanut
-butter); if the recipe names a brand, that brand wins; otherwise it picks the product that makes
-the recipe cheapest (lowest price per unit used, not lowest shelf price). Users can switch
-products on any row.
+**How the calculator picks a Kroger product** (`frontend/src/lib/krogerProductSelection.ts`):
+
+1. Only products that _are_ the ingredient are listed: the ingredient's words must appear in the
+   main part of the name, before any "with" ("Slices with Cardamom" is cheese), and the name can't
+   be "flavored" or "scented" with it. Plurals match ("eggs" = "egg"). If nothing qualifies, it
+   falls back to products that mention the ingredient, then to everything.
+2. The dropdown is sorted cheapest-for-this-recipe first (price per unit used, not shelf price).
+3. A brand named in the recipe wins; otherwise the first (cheapest) product is chosen.
+
+Matching words live in `frontend/src/constants/productMatching.ts`. Users can switch products on
+any row.
 
 Safeguards: recipes are capped at 8,000 characters; each visitor gets 20 recipe reads and 400 Kroger
 lookups per hour (best-effort, per server instance); errors return friendly messages and never

@@ -5,6 +5,7 @@ import { applyIngredientChanges, createIngredientRow } from './ingredientWeight'
 import {
   applyKrogerSearchResults,
   chooseBestKrogerProduct,
+  rankKrogerProductsForIngredient,
   describeKrogerProduct,
   restoreKrogerPrice,
   selectKrogerProduct,
@@ -106,6 +107,91 @@ describe('chooseBestKrogerProduct', () => {
       buildProduct({ productId: 'cheaper', sizeText: null, currentPrice: 3 }),
     ];
     expect(chooseBestKrogerProduct(flour, products)?.productId).toBe('cheaper');
+  });
+});
+
+describe('rankKrogerProductsForIngredient', () => {
+  const cardamomInput = {
+    ...flourInput,
+    name: 'Cardamom seeds',
+    amount: '5',
+    unit: 'tsp' as const,
+    estimatedGrams: '10',
+    groceryProductSearchTerm: 'cardamom',
+  };
+  const groundCardamom = buildProduct({
+    productId: 'ground-cardamom',
+    brand: 'Simple Truth Organic',
+    description: 'Simple Truth Organic® Ground Cardamom Powder',
+    sizeText: '1.41 oz',
+    currentPrice: 6.99,
+  });
+  const cardamomShaker = buildProduct({
+    productId: 'cardamom-shaker',
+    brand: 'Private Selection',
+    description: 'Private Selection® Ground Cardamom Shaker',
+    sizeText: '2.01 oz',
+    currentPrice: 6.99,
+  });
+  const cheeseWithCardamom = buildProduct({
+    productId: 'cheese',
+    brand: 'Ski Queen',
+    description: 'Ski Queen Slices with Cardamom - Base',
+    sizeText: '4.6 oz',
+    currentPrice: 7.99,
+  });
+  const flavoredCoffee = buildProduct({
+    productId: 'coffee',
+    brand: 'Kroger',
+    description: 'Kroger Cardamom Flavored Ground Coffee',
+    sizeText: '12 oz',
+    currentPrice: 5.99,
+  });
+
+  it('hides products that only contain the ingredient, cheapest for the recipe first', () => {
+    const cardamom = createIngredientRow(cardamomInput);
+    const rankedProducts = rankKrogerProductsForIngredient(cardamom, [
+      cheeseWithCardamom,
+      groundCardamom,
+      flavoredCoffee,
+      cardamomShaker,
+    ]);
+    expect(rankedProducts.map((product) => product.productId)).toEqual([
+      'cardamom-shaker',
+      'ground-cardamom',
+    ]);
+  });
+
+  it('falls back to products that mention the ingredient when nothing else matches', () => {
+    const cardamom = createIngredientRow(cardamomInput);
+    const rankedProducts = rankKrogerProductsForIngredient(cardamom, [cheeseWithCardamom]);
+    expect(rankedProducts.map((product) => product.productId)).toEqual(['cheese']);
+  });
+
+  it('matches singular and plural words', () => {
+    const egg = createIngredientRow({
+      ...flourInput,
+      name: 'Large egg',
+      amount: '1',
+      unit: 'each',
+      estimatedGrams: '',
+      groceryProductSearchTerm: 'large eggs',
+    });
+    const dozenEggs = buildProduct({
+      productId: 'eggs',
+      description: 'Kroger Grade A Large Egg',
+      sizeText: '12 ct',
+      currentPrice: 3.49,
+    });
+    const eggNoodles = buildProduct({
+      productId: 'noodles',
+      description: 'Kroger Wide Egg Noodles',
+      sizeText: '12 oz',
+      currentPrice: 1.99,
+    });
+    expect(rankKrogerProductsForIngredient(egg, [eggNoodles, dozenEggs])[0]?.productId).toBe(
+      'eggs',
+    );
   });
 });
 

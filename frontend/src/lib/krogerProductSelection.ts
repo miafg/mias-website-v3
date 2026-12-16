@@ -4,21 +4,52 @@ import type { IngredientRow, IngredientRowInput } from '../types/calculator';
 import { calculateIngredientCost } from './costMath';
 import { formatCurrency } from './formatCurrency';
 import { parsePackageSize } from './parsePackageSize';
+import {
+  ADD_IN_MARKER_WORDS,
+  FLAVOR_ONLY_MARKER_WORDS,
+  MINIMUM_SEARCH_WORD_LENGTH,
+} from '../constants/productMatching';
 
-const MINIMUM_SEARCH_WORD_LENGTH = 2;
+function toSingularWord(word: string): string {
+  return word.length > 3 && word.endsWith('s') && !word.endsWith('ss') ? word.slice(0, -1) : word;
+}
 
 function splitIntoSearchWords(text: string): string[] {
   return text
     .toLowerCase()
     .split(/[^a-z0-9]+/)
-    .filter((searchWord) => searchWord.length >= MINIMUM_SEARCH_WORD_LENGTH);
+    .filter((searchWord) => searchWord.length >= MINIMUM_SEARCH_WORD_LENGTH)
+    .map(toSingularWord);
 }
 
-function productMatchesAllWords(product: KrogerProduct, requiredWords: readonly string[]): boolean {
-  const productWords = new Set(
-    splitIntoSearchWords(`${product.brand ?? ''} ${product.description}`),
+function splitProductNameIntoWords(product: KrogerProduct): string[] {
+  return `${product.brand ?? ''} ${product.description}`
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean)
+    .map(toSingularWord);
+}
+
+function containsAllWords(words: readonly string[], requiredWords: readonly string[]): boolean {
+  const wordSet = new Set(words);
+  return requiredWords.every((requiredWord) => wordSet.has(requiredWord));
+}
+
+function isProductTheIngredientItself(
+  productNameWords: readonly string[],
+  productTypeWords: readonly string[],
+): boolean {
+  const addInMarkerIndex = productNameWords.findIndex((word) =>
+    (ADD_IN_MARKER_WORDS as readonly string[]).includes(word),
   );
-  return requiredWords.every((requiredWord) => productWords.has(requiredWord));
+  const mainNameWords =
+    addInMarkerIndex === -1 ? productNameWords : productNameWords.slice(0, addInMarkerIndex);
+  const isOnlyFlavoredWithIngredient = productNameWords.some(
+    (word) =>
+      (FLAVOR_ONLY_MARKER_WORDS as readonly string[]).includes(word) &&
+      !productTypeWords.includes(word),
+  );
+  return containsAllWords(mainNameWords, productTypeWords) && !isOnlyFlavoredWithIngredient;
 }
 
 function calculateRecipeCostWithProduct(
@@ -36,46 +67,84 @@ function calculateRecipeCostWithProduct(
   return ingredientCost.status === 'priced' ? ingredientCost.cost : null;
 }
 
-function findCheapest<Candidate>(
-  candidates: readonly Candidate[],
-  readPrice: (candidate: Candidate) => number | null,
-): Candidate | null {
-  let cheapestCandidate: Candidate | null = null;
-  let cheapestPrice = Number.POSITIVE_INFINITY;
-  for (const candidate of candidates) {
-    const candidatePrice = readPrice(candidate);
-    if (candidatePrice !== null && candidatePrice < cheapestPrice) {
-      cheapestCandidate = candidate;
-      cheapestPrice = candidatePrice;
-    }
-  }
-  return cheapestCandidate;
+interface ProductWithRecipeCost {
+  product: KrogerProduct;
+  recipeCost: number | null;
+}
+
+function compareProductsForRecipe(
+  firstProduct: ProductWithRecipeCost,
+  secondProduct: ProductWithRecipeCost,
+): number {
+  const firstHasPrice = firstProduct.product.currentPrice !== null;
+  const secondHasPrice = secondProduct.product.currentPrice !== null;
+  if (firstHasPrice !== secondHasPrice) return firstHasPrice ? -1 : 1;
+
+  const firstHasRecipeCost = firstProduct.recipeCost !== null;
+  const secondHasRecipeCost = secondProduct.recipeCost !== null;
+  if (firstHasRecipeCost !== secondHasRecipeCost) return firstHasRecipeCost ? -1 : 1;
+
+  const firstComparablePrice = firstProduct.recipeCost ?? firstProduct.product.currentPrice ?? 0;
+  const secondComparablePrice = secondProduct.recipeCost ?? secondProduct.product.currentPrice ?? 0;
+  return firstComparablePrice - secondComparablePrice;
+}
+
+function getSearchWords(ingredient: IngredientRow): {
+  brandWords: string[];
+  productTypeWords: string[];
+} {
+  const brandWords = splitIntoSearchWords(ingredient.preferredBrand);
+  const productTypeWords = splitIntoSearchWords(
+    ingredient.groceryProductSearchTerm || ingredient.name,
+  ).filter((searchWord) => !brandWords.includes(searchWord));
+  return { brandWords, productTypeWords };
+}
+
+export function rankKrogerProductsForIngredient(
+  ingredient: IngredientRow,
+  products: readonly KrogerProduct[],
+): KrogerProduct[] {
+  const { productTypeWords } = getSearchWords(ingredient);
+  const productsWithNameWords = products.map((product) => ({
+    product,
+    nameWords: splitProductNameIntoWords(product),
+  }));
+
+  const productsThatAreTheIngredient = productsWithNameWords.filter(({ nameWords }) =>
+    isProductTheIngredientItself(nameWords, productTypeWords),
+  );
+  const productsMentioningTheIngredient = productsWithNameWords.filter(({ nameWords }) =>
+    containsAllWords(nameWords, productTypeWords),
+  );
+  const relevantProducts = [
+    productsThatAreTheIngredient,
+    productsMentioningTheIngredient,
+    productsWithNameWords,
+  ].find((productGroup) => productGroup.length > 0);
+
+  const rankedProducts: ProductWithRecipeCost[] = (relevantProducts ?? []).map(({ product }) => ({
+    product,
+    recipeCost: calculateRecipeCostWithProduct(ingredient, product),
+  }));
+  rankedProducts.sort(compareProductsForRecipe);
+  return rankedProducts.map(({ product }) => product);
 }
 
 export function chooseBestKrogerProduct(
   ingredient: IngredientRow,
   products: readonly KrogerProduct[],
 ): KrogerProduct | null {
-  const pricedProducts = products.filter((product) => product.currentPrice !== null);
-  const brandWords = splitIntoSearchWords(ingredient.preferredBrand);
-  const productTypeWords = splitIntoSearchWords(
-    ingredient.groceryProductSearchTerm || ingredient.name,
-  ).filter((searchWord) => !brandWords.includes(searchWord));
-
-  const matchingProducts = pricedProducts.filter((product) =>
-    productMatchesAllWords(product, productTypeWords),
+  const { brandWords } = getSearchWords(ingredient);
+  const pricedRankedProducts = rankKrogerProductsForIngredient(ingredient, products).filter(
+    (product) => product.currentPrice !== null,
   );
-  const relevantProducts = matchingProducts.length > 0 ? matchingProducts : pricedProducts;
-  const preferredBrandProducts =
+  const preferredBrandProduct =
     brandWords.length > 0
-      ? relevantProducts.filter((product) => productMatchesAllWords(product, brandWords))
-      : [];
-  const candidates = preferredBrandProducts.length > 0 ? preferredBrandProducts : relevantProducts;
-
-  return (
-    findCheapest(candidates, (product) => calculateRecipeCostWithProduct(ingredient, product)) ??
-    findCheapest(candidates, (product) => product.currentPrice)
-  );
+      ? pricedRankedProducts.find((product) =>
+          containsAllWords(splitProductNameIntoWords(product), brandWords),
+        )
+      : undefined;
+  return preferredBrandProduct ?? pricedRankedProducts[0] ?? null;
 }
 
 function choosePackageUnitGuess(recipeUnit: UnitName): UnitName {
@@ -144,7 +213,7 @@ export function applyKrogerSearchResults(
 ): IngredientRow {
   const ingredientWithProducts: IngredientRow = {
     ...ingredient,
-    krogerProducts: products,
+    krogerProducts: rankKrogerProductsForIngredient(ingredient, products),
     krogerLookupStatus: products.length > 0 ? 'found' : 'no-match',
     selectedKrogerProductId: null,
   };
