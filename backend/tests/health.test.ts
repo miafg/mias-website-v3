@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildHealthReport } from '../src/handlers/health';
-import { getAiModelName, getConfiguredAiProvider } from '../src/config/env';
+import { buildHealthReport } from '../src/handlers/health.js';
+import { getAiModelName, getConfiguredAiProvider } from '../src/config/env.js';
 
 describe('buildHealthReport', () => {
   it('reports nothing configured when no env vars are set', () => {
@@ -11,8 +11,8 @@ describe('buildHealthReport', () => {
 
   it('detects OpenAI and Kroger without exposing secret values', () => {
     const healthReport = buildHealthReport({
-      OPENAI_API_KEY: 'sk-secret',
-      KROGER_CLIENT_ID: 'id',
+      OPEN_AI_API_KEY: 'sk-secret',
+      KROGER_ACCOUNT_ID: 'id',
       KROGER_CLIENT_SECRET: 'secret',
     });
     expect(healthReport.aiProvider).toBe('openai');
@@ -23,7 +23,9 @@ describe('buildHealthReport', () => {
 
 describe('AI provider config', () => {
   it('prefers OpenAI when both keys are set', () => {
-    expect(getConfiguredAiProvider({ OPENAI_API_KEY: 'a', ANTHROPIC_API_KEY: 'b' })).toBe('openai');
+    expect(getConfiguredAiProvider({ OPEN_AI_API_KEY: 'a', ANTHROPIC_API_KEY: 'b' })).toBe(
+      'openai',
+    );
   });
 
   it('falls back to Anthropic', () => {
@@ -32,6 +34,6 @@ describe('AI provider config', () => {
 
   it('uses the cheapest default model unless overridden', () => {
     expect(getAiModelName('openai', {})).toBe('gpt-6-luna');
-    expect(getAiModelName('openai', { OPENAI_MODEL: 'gpt-5.6-luna' })).toBe('gpt-5.6-luna');
+    expect(getAiModelName('openai', { OPEN_AI_MODEL: 'gpt-5.6-luna' })).toBe('gpt-5.6-luna');
   });
 });

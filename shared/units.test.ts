@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { normalizeUnitName } from './units';
+import { normalizeUnitName } from './units.js';
 
 describe('normalizeUnitName', () => {
   it.each([

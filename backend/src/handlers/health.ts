@@ -1,5 +1,5 @@
-import type { HealthResponse } from '../../../shared/types';
-import { getConfiguredAiProvider, isKrogerConfigured } from '../config/env';
+import type { HealthResponse } from '../../../shared/types.js';
+import { getConfiguredAiProvider, isKrogerConfigured } from '../config/env.js';
 
 export function buildHealthReport(
   environment: Record<string, string | undefined> = process.env,
