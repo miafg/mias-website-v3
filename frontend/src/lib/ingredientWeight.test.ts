@@ -34,6 +34,21 @@ describe('applyIngredientChanges', () => {
     expect(flourInTablespoons.estimatedGrams).toBe('120');
   });
 
+  it('converts cups to grams and back using the estimated weight', () => {
+    const flour = createIngredientRow(flourInput);
+    const flourInGrams = applyIngredientChanges(flour, { unit: 'g' });
+    expect(Number(flourInGrams.amount)).toBeCloseTo(400, 0);
+    const flourInOunces = applyIngredientChanges(flourInGrams, { unit: 'oz' });
+    expect(Number(flourInOunces.amount)).toBeCloseTo(14.11, 1);
+    const flourBackInCups = applyIngredientChanges(flourInOunces, { unit: 'cup' });
+    expect(Number(flourBackInCups.amount)).toBeCloseTo(3.33, 1);
+  });
+
+  it('leaves the amount alone when switching to a weight without an estimate', () => {
+    const blankFlour = createIngredientRow({ ...flourInput, estimatedGrams: '' });
+    expect(applyIngredientChanges(blankFlour, { unit: 'g' }).amount).toBe('3.33');
+  });
+
   it('learns the weight per unit from the first amount and grams typed into a new row', () => {
     const blankRow = createIngredientRow({ ...flourInput, amount: '', estimatedGrams: '' });
     const withAmount = applyIngredientChanges(blankRow, { amount: '2' });

@@ -41,7 +41,7 @@ export const INGREDIENT_COST_PROBLEM_DESCRIPTIONS: Record<IngredientCostProblem,
   'missing-amount': 'Add the amount used',
   'missing-package-size': 'Add the package size',
   'missing-price': 'Add a price',
-  'needs-weight-estimate': 'Add the weight in grams to compare with the package',
+  'needs-weight-estimate': 'Change the amount to a weight (g or oz) to compare with this package',
   'incompatible-units': "These units can't be compared. Change the package unit.",
 };
 
@@ -59,7 +59,7 @@ export const FREQUENTLY_ASKED_QUESTIONS = [
   {
     question: 'How do cups become pounds?',
     answer:
-      'Each ingredient gets an estimated weight (a cup of flour is about 120 grams). Change the grams if your measurement is different, for a more exact cost.',
+      "Each ingredient gets an estimated weight behind the scenes (a cup of flour is about 120 grams), so cups can be priced against a bag sold by the pound. For an exact cost, switch the amount's unit to g or oz and enter your own weight.",
   },
   {
     question: 'What does break-even mean?',

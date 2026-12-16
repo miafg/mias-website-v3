@@ -3,7 +3,6 @@ import {
   INGREDIENT_COST_PROBLEM_LABELS,
 } from '../../constants/calculator';
 import { formatCurrency } from '../../lib/formatCurrency';
-import { isWeightNeededToCompare } from '../../lib/ingredientWeight';
 import { findSelectedKrogerProduct } from '../../lib/krogerProductSelection';
 import type { IngredientCost, IngredientRow, IngredientRowInput } from '../../types/calculator';
 import KrogerProductPicker from './KrogerProductPicker';
@@ -33,7 +32,6 @@ export default function IngredientTableRow({
   onRemove,
 }: IngredientTableRowProps) {
   const ingredientLabel = ingredient.name || 'this ingredient';
-  const isComparedByWeight = isWeightNeededToCompare(ingredient.unit, ingredient.packageUnit);
   const costProblem = ingredientCost?.status === 'unpriced' ? ingredientCost.problem : null;
   const selectedKrogerProduct = findSelectedKrogerProduct(ingredient);
   const isShowingUserPrice = ingredient.isPriceEnteredByUser && selectedKrogerProduct !== null;
@@ -73,19 +71,6 @@ export default function IngredientTableRow({
             accessibleLabel={`Unit for ${ingredientLabel} amount`}
             onChange={(unit) => onChange({ unit })}
           />
-          {isComparedByWeight && (
-            <span className="weight-equivalent">
-              <span aria-hidden="true">≈</span>
-              <input
-                className="input input--number input--grams"
-                inputMode="decimal"
-                aria-label={`Weight of ${ingredientLabel} used, in grams`}
-                value={ingredient.estimatedGrams}
-                onChange={(changeEvent) => onChange({ estimatedGrams: changeEvent.target.value })}
-              />
-              <span aria-hidden="true">g</span>
-            </span>
-          )}
         </div>
       </td>
       <td>

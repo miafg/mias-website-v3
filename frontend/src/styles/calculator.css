@@ -124,18 +124,6 @@
   padding-left: 0.625rem;
 }
 
-.weight-equivalent {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  color: var(--color-ink-soft);
-  font-weight: 600;
-}
-
-.ingredient-table .input--grams {
-  width: 3.75rem;
-}
-
 .ingredient-table__cost {
   width: 6rem;
   text-align: right;
