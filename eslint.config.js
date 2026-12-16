@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint';
 import prettier from 'eslint-config-prettier';
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules', '.vercel'] },
+  { ignores: ['dist', 'node_modules', '.vercel', '.server-build'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -19,7 +19,13 @@ export default tseslint.config(
     },
   },
   {
-    files: ['backend/**/*.ts', 'api/**/*.ts', 'shared/**/*.ts', '*.config.{js,ts}'],
+    files: [
+      'backend/**/*.ts',
+      'api/**/*.ts',
+      'shared/**/*.ts',
+      'scripts/**/*.mjs',
+      '*.config.{js,ts}',
+    ],
     languageOptions: { globals: globals.node },
   },
   prettier,

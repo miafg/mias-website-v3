@@ -1,5 +1,5 @@
-import { USER_FACING_ERROR_MESSAGES } from '../config/messages';
-import { ApiError } from '../utils/http';
+import { USER_FACING_ERROR_MESSAGES } from '../config/messages.js';
+import { ApiError } from '../utils/http.js';
 
 interface RateLimitRule {
   maximumRequests: number;

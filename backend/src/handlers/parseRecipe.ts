@@ -1,9 +1,9 @@
-import type { ParseRecipeRequest } from '../../../shared/apiTypes';
-import { RATE_LIMITS, RECIPE_TEXT_MAX_CHARACTERS } from '../config/constants';
-import { USER_FACING_ERROR_MESSAGES } from '../config/messages';
-import { enforceRateLimit } from '../middleware/rateLimit';
-import { readRecipe } from '../services/ai/readRecipe';
-import { ApiError, errorResponse, getClientIpAddress, jsonResponse } from '../utils/http';
+import type { ParseRecipeRequest } from '../../../shared/apiTypes.js';
+import { RATE_LIMITS, RECIPE_TEXT_MAX_CHARACTERS } from '../config/constants.js';
+import { USER_FACING_ERROR_MESSAGES } from '../config/messages.js';
+import { enforceRateLimit } from '../middleware/rateLimit.js';
+import { readRecipe } from '../services/ai/readRecipe.js';
+import { ApiError, errorResponse, getClientIpAddress, jsonResponse } from '../utils/http.js';
 
 async function readRecipeTextFromRequest(request: Request): Promise<string> {
   const requestBody = (await request

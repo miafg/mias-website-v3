@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { handleKrogerProductsRequest, handleKrogerStoresRequest } from '../src/handlers/kroger';
-import { resetRateLimitsForTests } from '../src/middleware/rateLimit';
-import { clearKrogerTokenForTests } from '../src/services/kroger/krogerClient';
+import { handleKrogerProductsRequest, handleKrogerStoresRequest } from '../src/handlers/kroger.js';
+import { resetRateLimitsForTests } from '../src/middleware/rateLimit.js';
+import { clearKrogerTokenForTests } from '../src/services/kroger/krogerClient.js';
 
 const KROGER_LOCATIONS_BODY = {
   data: [

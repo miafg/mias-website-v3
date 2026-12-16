@@ -3,14 +3,14 @@ import {
   AI_REQUEST_TIMEOUT_MILLISECONDS,
   ANTHROPIC_API_VERSION,
   ANTHROPIC_MESSAGES_URL,
-} from '../../config/constants';
-import { USER_FACING_ERROR_MESSAGES } from '../../config/messages';
+} from '../../config/constants.js';
+import { USER_FACING_ERROR_MESSAGES } from '../../config/messages.js';
 import {
   PARSE_RECIPE_INSTRUCTIONS,
   PARSE_RECIPE_JSON_SCHEMA,
   PARSE_RECIPE_SCHEMA_NAME,
-} from '../../prompts/parseRecipe';
-import { ApiError, fetchWithTimeout } from '../../utils/http';
+} from '../../prompts/parseRecipe.js';
+import { ApiError, fetchWithTimeout } from '../../utils/http.js';
 
 interface AnthropicResponseBody {
   content?: { type: string; name?: string; input?: unknown }[];

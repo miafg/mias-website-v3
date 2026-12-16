@@ -1,10 +1,10 @@
-import type { ParseRecipeResponse } from '../../../../shared/apiTypes';
-import { getAiApiKey, getAiModelName, getConfiguredAiProvider } from '../../config/env';
-import { USER_FACING_ERROR_MESSAGES } from '../../config/messages';
-import { ApiError } from '../../utils/http';
-import { readRecipeWithAnthropic } from './anthropicRecipeReader';
-import { readRecipeWithOpenAi } from './openAiRecipeReader';
-import { validateParsedRecipe } from './validateParsedRecipe';
+import type { ParseRecipeResponse } from '../../../../shared/apiTypes.js';
+import { getAiApiKey, getAiModelName, getConfiguredAiProvider } from '../../config/env.js';
+import { USER_FACING_ERROR_MESSAGES } from '../../config/messages.js';
+import { ApiError } from '../../utils/http.js';
+import { readRecipeWithAnthropic } from './anthropicRecipeReader.js';
+import { readRecipeWithOpenAi } from './openAiRecipeReader.js';
+import { validateParsedRecipe } from './validateParsedRecipe.js';
 
 export async function readRecipe(
   recipeText: string,

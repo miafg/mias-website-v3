@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildHealthReport } from '../src/handlers/health';
-import { getAiModelName, getConfiguredAiProvider } from '../src/config/env';
+import { buildHealthReport } from '../src/handlers/health.js';
+import { getAiModelName, getConfiguredAiProvider } from '../src/config/env.js';
 
 describe('buildHealthReport', () => {
   it('reports nothing configured when no env vars are set', () => {

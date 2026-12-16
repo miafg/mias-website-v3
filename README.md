@@ -124,7 +124,7 @@ it, to check the exact output Vercel will deploy (frontend only).
 ### Tests and checks
 
 ```bash
-npm run check          # everything CI-style: typecheck, lint, formatting, tests
+npm run check          # everything: typecheck, lint, formatting, tests, server load check
 npm test               # unit tests once
 npx vitest             # unit tests in watch mode while you work
 npm run lint           # ESLint only
@@ -162,4 +162,7 @@ it updates across the site.
   a new one, and never shadow or duplicate one.
 - **Only extract a helper when it earns it.** A one-line piece of logic used in one place stays
   inline. Extract when it's reused or when it needs a name to be understood.
+- **Server imports end in `.js`.** Vercel runs `api/` and `backend/` as Node ES modules, which
+  need the file ending on relative imports (`'../config/env.js'`). `tsconfig.server.json` enforces
+  this, and `npm run verify:server` loads every compiled function in Node to prove it.
 - **Constants in their own files** (`backend/src/config/constants.ts`, `frontend/src/constants/`).

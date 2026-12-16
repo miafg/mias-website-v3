@@ -1,6 +1,6 @@
-import type { KrogerProduct } from '../../../../shared/apiTypes';
-import { KROGER_PRODUCT_RESULT_LIMIT } from '../../config/constants';
-import { fetchFromKroger } from './krogerClient';
+import type { KrogerProduct } from '../../../../shared/apiTypes.js';
+import { KROGER_PRODUCT_RESULT_LIMIT } from '../../config/constants.js';
+import { fetchFromKroger } from './krogerClient.js';
 
 interface KrogerProductsBody {
   data?: {

@@ -1,5 +1,5 @@
-import type { ApiErrorCode, ApiErrorResponse } from '../../../shared/apiTypes';
-import { USER_FACING_ERROR_MESSAGES } from '../config/messages';
+import type { ApiErrorCode, ApiErrorResponse } from '../../../shared/apiTypes.js';
+import { USER_FACING_ERROR_MESSAGES } from '../config/messages.js';
 
 const HTTP_STATUS_BY_ERROR_CODE: Record<ApiErrorCode, number> = {
   'invalid-request': 400,

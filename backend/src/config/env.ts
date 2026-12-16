@@ -1,5 +1,5 @@
-import type { AiProvider } from '../../../shared/types';
-import { CHEAPEST_MODEL_BY_PROVIDER } from './constants';
+import type { AiProvider } from '../../../shared/types.js';
+import { CHEAPEST_MODEL_BY_PROVIDER } from './constants.js';
 
 type EnvironmentVariables = Record<string, string | undefined>;
 

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { handleParseRecipeRequest } from '../src/handlers/parseRecipe';
-import { resetRateLimitsForTests } from '../src/middleware/rateLimit';
-import { validateParsedRecipe } from '../src/services/ai/validateParsedRecipe';
+import { handleParseRecipeRequest } from '../src/handlers/parseRecipe.js';
+import { resetRateLimitsForTests } from '../src/middleware/rateLimit.js';
+import { validateParsedRecipe } from '../src/services/ai/validateParsedRecipe.js';
 
 const sampleModelOutput = {
   itemsPerBatch: 12,

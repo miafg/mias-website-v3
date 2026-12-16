@@ -1,9 +1,9 @@
-import type { KrogerStore } from '../../../../shared/apiTypes';
+import type { KrogerStore } from '../../../../shared/apiTypes.js';
 import {
   KROGER_STORE_RESULT_LIMIT,
   KROGER_STORE_SEARCH_RADIUS_MILES,
-} from '../../config/constants';
-import { fetchFromKroger } from './krogerClient';
+} from '../../config/constants.js';
+import { fetchFromKroger } from './krogerClient.js';
 
 interface KrogerLocationsBody {
   data?: {

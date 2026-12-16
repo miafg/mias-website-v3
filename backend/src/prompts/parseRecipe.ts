@@ -1,4 +1,4 @@
-import { UNIT_NAMES } from '../../../shared/units';
+import { UNIT_NAMES } from '../../../shared/units.js';
 
 export const PARSE_RECIPE_SCHEMA_NAME = 'recipe_ingredients';
 

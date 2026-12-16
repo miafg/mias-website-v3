@@ -1,11 +1,11 @@
-import type { ParsedIngredient, ParseRecipeResponse } from '../../../../shared/apiTypes';
-import { normalizeUnitName } from '../../../../shared/units';
+import type { ParsedIngredient, ParseRecipeResponse } from '../../../../shared/apiTypes.js';
+import { normalizeUnitName } from '../../../../shared/units.js';
 import {
   PARSED_INGREDIENTS_MAX_COUNT,
   PRODUCT_SEARCH_TERM_MAX_CHARACTERS,
-} from '../../config/constants';
-import { USER_FACING_ERROR_MESSAGES } from '../../config/messages';
-import { ApiError } from '../../utils/http';
+} from '../../config/constants.js';
+import { USER_FACING_ERROR_MESSAGES } from '../../config/messages.js';
+import { ApiError } from '../../utils/http.js';
 
 function readPositiveNumber(value: unknown): number | null {
   return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : null;

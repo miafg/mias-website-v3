@@ -4,10 +4,10 @@ import {
   KROGER_REQUEST_TIMEOUT_MILLISECONDS,
   KROGER_TOKEN_REFRESH_MARGIN_SECONDS,
   KROGER_TOKEN_URL,
-} from '../../config/constants';
-import { getKrogerCredentials, isKrogerConfigured } from '../../config/env';
-import { USER_FACING_ERROR_MESSAGES } from '../../config/messages';
-import { ApiError, fetchWithTimeout } from '../../utils/http';
+} from '../../config/constants.js';
+import { getKrogerCredentials, isKrogerConfigured } from '../../config/env.js';
+import { USER_FACING_ERROR_MESSAGES } from '../../config/messages.js';
+import { ApiError, fetchWithTimeout } from '../../utils/http.js';
 
 interface CachedAccessToken {
   accessToken: string;

@@ -17,5 +17,5 @@
     "noEmit": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["frontend", "backend", "shared", "api", "vite.config.ts"]
+  "include": ["frontend", "shared", "vite.config.ts"]
 }

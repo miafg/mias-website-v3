@@ -1,4 +1,4 @@
-import type { UnitName } from './units';
+import type { UnitName } from './units.js';
 
 export interface ApiErrorResponse {
   error: { code: ApiErrorCode; message: string };

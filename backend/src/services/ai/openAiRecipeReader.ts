@@ -2,14 +2,14 @@ import {
   AI_MAX_OUTPUT_TOKENS,
   AI_REQUEST_TIMEOUT_MILLISECONDS,
   OPENAI_RESPONSES_URL,
-} from '../../config/constants';
-import { USER_FACING_ERROR_MESSAGES } from '../../config/messages';
+} from '../../config/constants.js';
+import { USER_FACING_ERROR_MESSAGES } from '../../config/messages.js';
 import {
   PARSE_RECIPE_INSTRUCTIONS,
   PARSE_RECIPE_JSON_SCHEMA,
   PARSE_RECIPE_SCHEMA_NAME,
-} from '../../prompts/parseRecipe';
-import { ApiError, fetchWithTimeout } from '../../utils/http';
+} from '../../prompts/parseRecipe.js';
+import { ApiError, fetchWithTimeout } from '../../utils/http.js';
 
 interface OpenAiResponseBody {
   status?: string;

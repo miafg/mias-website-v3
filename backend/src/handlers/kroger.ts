@@ -2,12 +2,12 @@ import {
   PRODUCT_SEARCH_TERM_MAX_CHARACTERS,
   RATE_LIMITS,
   RESPONSE_CACHE_SECONDS,
-} from '../config/constants';
-import { USER_FACING_ERROR_MESSAGES } from '../config/messages';
-import { enforceRateLimit } from '../middleware/rateLimit';
-import { searchKrogerProducts } from '../services/kroger/krogerProducts';
-import { findKrogerStoresNearZipCode } from '../services/kroger/krogerStores';
-import { ApiError, errorResponse, getClientIpAddress, jsonResponse } from '../utils/http';
+} from '../config/constants.js';
+import { USER_FACING_ERROR_MESSAGES } from '../config/messages.js';
+import { enforceRateLimit } from '../middleware/rateLimit.js';
+import { searchKrogerProducts } from '../services/kroger/krogerProducts.js';
+import { findKrogerStoresNearZipCode } from '../services/kroger/krogerStores.js';
+import { ApiError, errorResponse, getClientIpAddress, jsonResponse } from '../utils/http.js';
 
 const ZIP_CODE_PATTERN = /^\d{5}$/;
 const KROGER_LOCATION_ID_PATTERN = /^[A-Za-z0-9]{8}$/;
