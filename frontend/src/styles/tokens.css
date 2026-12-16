@@ -18,6 +18,10 @@
   --color-accent: #e5483f;
   --color-accent-strong: #b8322b;
 
+  /* Focus */
+  --color-focus-ring: #1a1716;
+  --color-focus-glow: rgb(239 199 61 / 60%);
+
   /* Food colors */
   --color-orange: #eb6c3a;
   --color-salmon: #ee937b;

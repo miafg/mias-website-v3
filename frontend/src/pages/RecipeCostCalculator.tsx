@@ -1,17 +1,20 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import BatchSettingsCard from '../components/calculator/BatchSettingsCard';
 import CalculatorFaq from '../components/calculator/CalculatorFaq';
 import IngredientTable from '../components/calculator/IngredientTable';
-import MobileResultsBar from '../components/calculator/MobileResultsBar';
 import RecipeInputCard from '../components/calculator/RecipeInputCard';
 import ResultsCard from '../components/calculator/ResultsCard';
+import StickyResultsBar from '../components/calculator/StickyResultsBar';
 import { CALCULATOR_INTRO } from '../constants/calculator';
 import { EXAMPLE_RECIPE_INGREDIENTS, EXAMPLE_RECIPE_TEXT } from '../constants/exampleRecipe';
 import { useCostCalculator } from '../hooks/useCostCalculator';
+import { useIsElementOnScreen } from '../hooks/useIsElementOnScreen';
 
 export default function RecipeCostCalculator() {
   const calculator = useCostCalculator();
   const [recipeText, setRecipeText] = useState('');
+  const resultsSectionRef = useRef<HTMLDivElement>(null);
+  const isResultsSectionOnScreen = useIsElementOnScreen(resultsSectionRef);
 
   function loadExampleRecipe() {
     setRecipeText(EXAMPLE_RECIPE_TEXT);
@@ -25,37 +28,36 @@ export default function RecipeCostCalculator() {
         <p className="calculator__description">{CALCULATOR_INTRO.description}</p>
       </header>
 
-      <div className="calculator__layout">
-        <div className="calculator__steps">
-          <RecipeInputCard
-            recipeText={recipeText}
-            onRecipeTextChange={setRecipeText}
-            onLoadExample={loadExampleRecipe}
-          />
-          <IngredientTable
-            ingredients={calculator.ingredients}
-            ingredientCostsById={calculator.ingredientCostsById}
-            ingredientsCost={calculator.batchTotals.ingredientsCost}
-            onUpdateIngredient={calculator.updateIngredient}
-            onRemoveIngredient={calculator.removeIngredient}
-            onAddIngredient={calculator.addEmptyIngredient}
-          />
-        </div>
+      <div className="calculator__top-row">
+        <RecipeInputCard
+          recipeText={recipeText}
+          onRecipeTextChange={setRecipeText}
+          onLoadExample={loadExampleRecipe}
+        />
+        <BatchSettingsCard
+          batchSettings={calculator.batchSettings}
+          onChange={calculator.updateBatchSettings}
+        />
+      </div>
 
-        <aside id="results" className="calculator__summary">
-          <BatchSettingsCard
-            batchSettings={calculator.batchSettings}
-            onChange={calculator.updateBatchSettings}
-          />
-          <ResultsCard
-            batchTotals={calculator.batchTotals}
-            markupPercent={calculator.batchSettings.markupPercent}
-          />
-        </aside>
+      <IngredientTable
+        ingredients={calculator.ingredients}
+        ingredientCostsById={calculator.ingredientCostsById}
+        ingredientsCost={calculator.batchTotals.ingredientsCost}
+        onUpdateIngredient={calculator.updateIngredient}
+        onRemoveIngredient={calculator.removeIngredient}
+        onAddIngredient={calculator.addEmptyIngredient}
+      />
+
+      <div id="results" ref={resultsSectionRef} className="calculator__results">
+        <ResultsCard
+          batchTotals={calculator.batchTotals}
+          markupPercent={calculator.batchSettings.markupPercent}
+        />
       </div>
 
       <CalculatorFaq />
-      <MobileResultsBar batchTotals={calculator.batchTotals} />
+      <StickyResultsBar batchTotals={calculator.batchTotals} isHidden={isResultsSectionOnScreen} />
     </div>
   );
 }

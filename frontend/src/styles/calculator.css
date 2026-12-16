@@ -16,27 +16,24 @@
   color: var(--color-ink-soft);
 }
 
-.calculator__layout {
+.calculator__top-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 1.75rem;
 }
 
-.calculator__steps {
-  flex: 999 1 36rem;
+.calculator__top-row > .step-card {
+  flex: 999 1 30rem;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
 }
 
-.calculator__summary {
+.calculator__top-row > .batch-settings {
   flex: 1 1 20rem;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
+}
+
+.calculator__results {
   scroll-margin-top: var(--space-lg);
 }
 
@@ -203,12 +200,26 @@
 
 .results-card {
   display: flex;
-  flex-direction: column;
-  gap: 0.875rem;
+  flex-wrap: wrap;
+  gap: var(--space-lg) var(--space-2xl);
   padding: var(--space-lg);
   border-radius: var(--radius-lg);
   background: var(--color-ink);
   color: var(--color-paper);
+}
+
+.results-card__headline {
+  flex: 1 1 18rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.results-card__details {
+  flex: 1.4 1 20rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
 }
 
 .results-card__label {
@@ -333,7 +344,7 @@
   color: var(--color-ink-soft);
 }
 
-.mobile-results-bar {
+.sticky-results-bar {
   position: sticky;
   bottom: var(--space-sm);
   z-index: 10;
@@ -341,38 +352,43 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-sm);
+  width: min(100%, 34rem);
+  margin-inline: auto;
   padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius-md);
   background: var(--color-ink);
   color: var(--color-paper);
   text-decoration: none;
   box-shadow: 0 10px 30px -10px rgb(26 23 22 / 60%);
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
 }
 
-.mobile-results-bar:hover {
+.sticky-results-bar:hover {
   color: var(--color-paper);
 }
 
-.mobile-results-bar__label {
+.sticky-results-bar--hidden {
+  opacity: 0;
+  transform: translateY(0.75rem);
+  pointer-events: none;
+}
+
+.sticky-results-bar__label {
   margin-right: var(--space-xs);
   font-size: 0.8125rem;
   color: var(--color-ink-on-dark);
 }
 
-.mobile-results-bar__amount {
+.sticky-results-bar__amount {
   font-family: var(--font-display);
   font-weight: 900;
   font-size: 1.25rem;
 }
 
-.mobile-results-bar__unit,
-.mobile-results-bar__link {
+.sticky-results-bar__unit,
+.sticky-results-bar__link {
   font-size: 0.8125rem;
   font-weight: 600;
-}
-
-@media (min-width: 60rem) {
-  .mobile-results-bar {
-    display: none;
-  }
 }
