@@ -6,24 +6,16 @@ import MobileResultsBar from '../components/calculator/MobileResultsBar';
 import RecipeInputCard from '../components/calculator/RecipeInputCard';
 import ResultsCard from '../components/calculator/ResultsCard';
 import { CALCULATOR_INTRO } from '../constants/calculator';
-import {
-  EXAMPLE_RECIPE_INGREDIENTS,
-  EXAMPLE_RECIPE_NAME,
-  EXAMPLE_RECIPE_TEXT,
-} from '../constants/exampleRecipe';
+import { EXAMPLE_RECIPE_INGREDIENTS, EXAMPLE_RECIPE_TEXT } from '../constants/exampleRecipe';
 import { useCostCalculator } from '../hooks/useCostCalculator';
 
 export default function RecipeCostCalculator() {
   const calculator = useCostCalculator();
   const [recipeText, setRecipeText] = useState('');
-  const [recipeStatusMessage, setRecipeStatusMessage] = useState<string | null>(null);
 
   function loadExampleRecipe() {
     setRecipeText(EXAMPLE_RECIPE_TEXT);
     calculator.replaceIngredients(EXAMPLE_RECIPE_INGREDIENTS);
-    setRecipeStatusMessage(
-      `✓ ${EXAMPLE_RECIPE_NAME}: ${EXAMPLE_RECIPE_INGREDIENTS.length} ingredients`,
-    );
   }
 
   return (
@@ -40,7 +32,6 @@ export default function RecipeCostCalculator() {
             recipeText={recipeText}
             onRecipeTextChange={setRecipeText}
             onLoadExample={loadExampleRecipe}
-            statusMessage={recipeStatusMessage}
           />
           <IngredientTable
             ingredients={calculator.ingredients}

@@ -4,14 +4,12 @@ interface RecipeInputCardProps {
   recipeText: string;
   onRecipeTextChange: (recipeText: string) => void;
   onLoadExample: () => void;
-  statusMessage: string | null;
 }
 
 export default function RecipeInputCard({
   recipeText,
   onRecipeTextChange,
   onLoadExample,
-  statusMessage,
 }: RecipeInputCardProps) {
   return (
     <StepCard stepNumber={1} title="Paste your recipe" tabTone="yolk">
@@ -29,20 +27,13 @@ export default function RecipeInputCard({
         />
       </div>
       <div className="button-row">
-        <button type="button" className="button button--dark" disabled>
-          Read ingredients
-        </button>
         <button type="button" className="button button--outline" onClick={onLoadExample}>
           Try an example
         </button>
-        {statusMessage && (
-          <span className="status-pill" role="status">
-            {statusMessage}
-          </span>
-        )}
       </div>
       <p className="field__hint">
-        Automatic reading is coming soon. For now, try the example or add ingredients below.
+        Reading pasted recipes automatically is coming soon. For now, try the example or add
+        ingredients below.
       </p>
     </StepCard>
   );

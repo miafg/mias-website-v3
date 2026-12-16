@@ -1,7 +1,5 @@
 import type { IngredientRow } from '../types/calculator';
 
-export const EXAMPLE_RECIPE_NAME = 'Cardamom buns';
-
 export const EXAMPLE_RECIPE_TEXT = `For the Tangzhong:
 5 tablespoons water
 5 tablespoons whole milk
