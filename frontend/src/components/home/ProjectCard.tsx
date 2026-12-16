@@ -5,9 +5,7 @@ export default function ProjectCard({ project }: { project: ProjectCardContent }
   const cardBody = (
     <>
       <div className={`notecard__tab tone-${project.tabTone}`}>
-        <span className="label-text">
-          {project.kind} · {project.number}
-        </span>
+        <span className="label-text">{project.kind}</span>
         {project.statusLabel && <span className="status-badge">{project.statusLabel}</span>}
       </div>
       <div className="notecard__body">

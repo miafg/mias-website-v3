@@ -11,7 +11,7 @@ export default function WorkSection() {
       </div>
       <div className="project-grid">
         {PROJECT_CARDS.map((project) => (
-          <ProjectCard key={project.number} project={project} />
+          <ProjectCard key={project.title} project={project} />
         ))}
       </div>
     </section>
