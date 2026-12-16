@@ -227,6 +227,16 @@
   border-color: var(--color-accent-strong);
 }
 
+select.input {
+  appearance: none;
+  padding-right: calc(var(--select-chevron-inset) + 1.25rem);
+  background-image: var(--icon-chevron-down);
+  background-repeat: no-repeat;
+  background-position: right var(--select-chevron-inset) center;
+  background-size: 0.75rem;
+  cursor: pointer;
+}
+
 textarea.input {
   min-height: 9rem;
   padding: 0.875rem 1rem;

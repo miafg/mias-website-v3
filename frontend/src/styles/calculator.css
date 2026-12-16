@@ -118,9 +118,10 @@
   min-width: 0;
 }
 
-.input--unit {
+.ingredient-table select.input--unit {
   width: auto;
-  padding-inline: 0.375rem;
+  padding-left: 0.625rem;
+  padding-right: calc(var(--select-chevron-inset) + 1.25rem);
 }
 
 .input--compact {

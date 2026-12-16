@@ -60,4 +60,8 @@
   --space-page: clamp(1.25rem, 4vw, 3rem);
   --max-width: 1184px;
   --tap-target: 48px;
+
+  /* Icons */
+  --icon-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%231a1716' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  --select-chevron-inset: 0.6875rem;
 }
