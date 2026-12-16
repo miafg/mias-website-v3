@@ -4,7 +4,7 @@ export default function Home() {
       <h1>
         Hi, I'm Mia<span className="accent">.</span>
       </h1>
-      <p>Something's in the oven. Check back soon.</p>
+      <p>I'm cooking up something good. Check back soon.</p>
     </main>
   );
 }
