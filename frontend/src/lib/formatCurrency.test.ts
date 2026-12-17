@@ -11,7 +11,7 @@ describe('formatCurrency', () => {
     expect(formatCurrency(0.004)).toBe('<$0.01');
   });
 
-  it('shows a dash when there is no value yet', () => {
-    expect(formatCurrency(null)).toBe('—');
+  it('shows zero dollars when there is no value yet', () => {
+    expect(formatCurrency(null)).toBe('$0.00');
   });
 });
