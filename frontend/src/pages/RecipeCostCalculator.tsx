@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import BatchSettingsCard from '../components/calculator/BatchSettingsCard';
 import CalculatorFaq from '../components/calculator/CalculatorFaq';
+import CostsAndProfitCard from '../components/calculator/CostsAndProfitCard';
 import IngredientTable from '../components/calculator/IngredientTable';
 import RecipeInputCard from '../components/calculator/RecipeInputCard';
 import ResultsCard from '../components/calculator/ResultsCard';
@@ -94,13 +94,8 @@ export default function RecipeCostCalculator() {
           isReadingRecipe={isReadingRecipe}
           errorMessage={recipeErrorMessage}
         />
-        <BatchSettingsCard
-          batchSettings={calculator.batchSettings}
-          onChange={calculator.updateBatchSettings}
-        />
+        <StorePickerCard selectedStore={selectedStore} onSelectStore={changeStore} />
       </div>
-
-      <StorePickerCard selectedStore={selectedStore} onSelectStore={changeStore} />
 
       <IngredientTable
         ingredients={calculator.ingredients}
@@ -117,6 +112,10 @@ export default function RecipeCostCalculator() {
       />
 
       <div id="results" ref={resultsSectionRef} className="calculator__results">
+        <CostsAndProfitCard
+          batchSettings={calculator.batchSettings}
+          onChange={calculator.updateBatchSettings}
+        />
         <ResultsCard
           batchTotals={calculator.batchTotals}
           markupPercent={calculator.batchSettings.markupPercent}

@@ -18,6 +18,8 @@ export const DEFAULT_BATCH_SETTINGS: BatchSettings = {
 
 export const MARKUP_SLIDER = { minimum: 0, maximum: 200, step: 5 } as const;
 
+export const MARKUP_TYPED_MAXIMUM = 1000;
+
 export const EMPTY_INGREDIENT_ROW: IngredientRowInput = {
   name: '',
   amount: '',
