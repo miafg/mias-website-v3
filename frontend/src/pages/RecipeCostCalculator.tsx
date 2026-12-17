@@ -85,17 +85,15 @@ export default function RecipeCostCalculator() {
         <p className="calculator__description">{CALCULATOR_INTRO.description}</p>
       </header>
 
-      <div className="calculator__top-row">
-        <RecipeInputCard
-          recipeText={recipeText}
-          onRecipeTextChange={setRecipeText}
-          onGetIngredients={getIngredientsFromRecipe}
-          onLoadExample={loadExampleRecipe}
-          isReadingRecipe={isReadingRecipe}
-          errorMessage={recipeErrorMessage}
-        />
-        <StorePickerCard selectedStore={selectedStore} onSelectStore={changeStore} />
-      </div>
+      <RecipeInputCard
+        recipeText={recipeText}
+        onRecipeTextChange={setRecipeText}
+        onGetIngredients={getIngredientsFromRecipe}
+        onLoadExample={loadExampleRecipe}
+        isReadingRecipe={isReadingRecipe}
+        errorMessage={recipeErrorMessage}
+      />
+      <StorePickerCard selectedStore={selectedStore} onSelectStore={changeStore} />
 
       <IngredientTable
         ingredients={calculator.ingredients}
