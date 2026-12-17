@@ -31,12 +31,6 @@
   color: var(--color-ink-soft);
 }
 
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-}
-
 .hero__photo {
   flex: 1 1 20rem;
   max-width: 26rem;

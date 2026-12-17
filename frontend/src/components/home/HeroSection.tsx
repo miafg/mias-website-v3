@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { HERO_CONTENT } from '../../constants/homeContent';
 
 export default function HeroSection() {
@@ -10,11 +9,6 @@ export default function HeroSection() {
           <span className="accent">.</span>
         </h1>
         <p className="hero__introduction">{HERO_CONTENT.introduction}</p>
-        <div className="hero__actions">
-          <Link to={HERO_CONTENT.contactAction.to} className="button button--outline button--large">
-            {HERO_CONTENT.contactAction.label}
-          </Link>
-        </div>
       </div>
       <div
         className="hero__photo tone-rice"

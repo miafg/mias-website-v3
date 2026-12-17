@@ -1,5 +1,5 @@
 import { ROUTES } from './routes';
-import { HOME_SECTION_IDS, SITE_DOMAIN } from './site';
+import { SITE_DOMAIN } from './site';
 
 export type CardTone = 'orange' | 'salmon' | 'yolk' | 'sage' | 'rice';
 
@@ -16,7 +16,6 @@ export const HERO_CONTENT = {
   headline: "Hi, I'm Mia",
   introduction:
     "Engineer by day, baker by night. I've spent 10 years building products end to end. Here are some of my personal projects where I try out AI-powered ideas. Come bake with me!",
-  contactAction: { label: 'Get in touch', to: `${ROUTES.home}#${HOME_SECTION_IDS.contact}` },
   photoPlaceholderLabel: 'Photo coming soon',
 } as const;
 
