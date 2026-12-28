@@ -128,6 +128,7 @@ describe('calculateBatchTotals', () => {
     expect(totals.breakEvenPerItem).toBeCloseTo(3.5);
     expect(totals.sellPricePerItem).toBeCloseTo(5.25);
     expect(totals.profitPerItem).toBeCloseTo(1.75);
+    expect(totals.batchProfit).toBeCloseTo(21);
   });
 
   it('applies percentage overhead to the ingredient cost only', () => {
@@ -144,6 +145,7 @@ describe('calculateBatchTotals', () => {
     expect(totals.batchTotal).toBe(10);
     expect(totals.breakEvenPerItem).toBeNull();
     expect(totals.sellPricePerItem).toBeNull();
+    expect(totals.batchProfit).toBe(0);
   });
 
   it('counts unpriced ingredients and leaves them out of the total', () => {

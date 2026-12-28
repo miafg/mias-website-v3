@@ -62,5 +62,6 @@ export interface BatchTotals {
   breakEvenPerItem: number | null;
   sellPricePerItem: number | null;
   profitPerItem: number | null;
+  batchProfit: number;
   unpricedIngredientCount: number;
 }

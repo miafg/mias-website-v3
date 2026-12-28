@@ -73,6 +73,7 @@ export function calculateBatchTotals(
       breakEvenPerItem === null || sellPricePerItem === null
         ? null
         : sellPricePerItem - breakEvenPerItem,
+    batchProfit: batchTotal * (batchSettings.markupPercent / 100),
     unpricedIngredientCount,
   };
 }

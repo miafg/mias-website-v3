@@ -55,6 +55,10 @@ export default function ResultsCard({ batchTotals, markupPercent }: ResultsCardP
             <dt>Profit per item</dt>
             <dd>{formatCurrency(batchTotals.profitPerItem)}</dd>
           </div>
+          <div>
+            <dt>Batch profit</dt>
+            <dd>{formatCurrency(batchTotals.batchProfit)}</dd>
+          </div>
         </dl>
 
         {unpricedCount > 0 && (
