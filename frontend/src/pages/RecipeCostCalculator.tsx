@@ -8,6 +8,7 @@ import StickyResultsBar from '../components/calculator/StickyResultsBar';
 import StorePickerCard from '../components/calculator/StorePickerCard';
 import {
   CALCULATOR_INTRO,
+  INGREDIENT_TABLE_HEADING_ID,
   STORE_REMINDER_MESSAGE,
   STORE_ZIP_CODE_INPUT_ID,
 } from '../constants/calculator';
@@ -44,7 +45,7 @@ export default function RecipeCostCalculator() {
     }
   }
 
-  async function calculateCostsFromRecipe(recipeTextToRead: string) {
+  async function calculateCostsFromRecipe(recipeTextToRead: string, shouldMoveToNextStep = false) {
     setIsReadingRecipe(true);
     setRecipeErrorMessage(null);
     setIsStoreReminderShown(!selectedStore);
@@ -52,6 +53,12 @@ export default function RecipeCostCalculator() {
     try {
       const parsedRecipe = await readRecipeIngredients(recipeTextToRead);
       showIngredients(parsedRecipe.ingredients.map(toIngredientRowInput));
+      if (shouldMoveToNextStep && selectedStore) {
+        document
+          .getElementById(INGREDIENT_TABLE_HEADING_ID)
+          ?.closest('section')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
       if (parsedRecipe.itemsPerBatch && !calculator.batchSettings.itemsPerBatch) {
         calculator.updateBatchSettings({ itemsPerBatch: String(parsedRecipe.itemsPerBatch) });
       }
@@ -103,7 +110,7 @@ export default function RecipeCostCalculator() {
       <RecipeInputCard
         recipeText={recipeText}
         onRecipeTextChange={setRecipeText}
-        onCalculateCosts={calculateCostsFromRecipe}
+        onCalculateCosts={(recipeTextToRead) => calculateCostsFromRecipe(recipeTextToRead, true)}
         onPasteIntoEmptyRecipe={calculateCostsAfterPaste}
         onLoadExample={loadExampleRecipe}
         isReadingRecipe={isReadingRecipe}

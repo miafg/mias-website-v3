@@ -21,6 +21,8 @@ export const MARKUP_TYPED_MAXIMUM = 1000;
 
 export const STORE_ZIP_CODE_INPUT_ID = 'zip-code';
 
+export const INGREDIENT_TABLE_HEADING_ID = 'step-3-heading';
+
 export const STORE_REMINDER_MESSAGE = 'Pick a store above to pull prices.';
 
 export const EMPTY_INGREDIENT_ROW: IngredientRowInput = {

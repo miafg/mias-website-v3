@@ -32,9 +32,19 @@ export default function RecipeInputCard({
   return (
     <StepCard stepNumber={2} title="Paste your recipe" tabTone="yolk">
       <div className="field">
-        <label htmlFor="recipe-text" className="field__hint">
-          The whole recipe or just the ingredients. Duplicate ingredients are combined for you.
-        </label>
+        <div className="recipe-input__label-row">
+          <label htmlFor="recipe-text" className="field__hint">
+            The whole recipe or just the ingredients. Duplicate ingredients are combined for you.
+          </label>
+          <button
+            type="button"
+            className="inline-button"
+            disabled={isReadingRecipe}
+            onClick={onLoadExample}
+          >
+            Try an example
+          </button>
+        </div>
         <textarea
           id="recipe-text"
           className="input"
@@ -52,15 +62,16 @@ export default function RecipeInputCard({
           disabled={isReadingRecipe || recipeText.trim() === ''}
           onClick={() => onCalculateCosts(recipeText)}
         >
-          {isReadingRecipe ? 'Getting prices…' : 'Get ingredient prices'}
-        </button>
-        <button
-          type="button"
-          className="button button--outline"
-          disabled={isReadingRecipe}
-          onClick={onLoadExample}
-        >
-          Try an example
+          {isReadingRecipe ? (
+            'Getting prices…'
+          ) : (
+            <>
+              Next
+              <span aria-hidden="true" className="button__arrow">
+                →
+              </span>
+            </>
+          )}
         </button>
       </div>
       {storeReminder && <p className="field__hint">{storeReminder}</p>}
