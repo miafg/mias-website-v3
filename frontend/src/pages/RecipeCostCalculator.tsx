@@ -34,10 +34,10 @@ export default function RecipeCostCalculator() {
     null,
   );
 
-  function showIngredients(ingredientInputs: readonly IngredientRowInput[]) {
+  async function showIngredients(ingredientInputs: readonly IngredientRowInput[]) {
     const createdIngredients = calculator.replaceIngredients(ingredientInputs);
     if (selectedStore) {
-      calculator.lookUpKrogerPrices(createdIngredients, selectedStore.locationId);
+      await calculator.lookUpKrogerPrices(createdIngredients, selectedStore.locationId);
     }
   }
 
@@ -48,15 +48,15 @@ export default function RecipeCostCalculator() {
     if (!selectedStore) document.getElementById(STORE_ZIP_CODE_INPUT_ID)?.focus();
     try {
       const parsedRecipe = await readRecipeIngredients(recipeTextToRead);
-      showIngredients(parsedRecipe.ingredients.map(toIngredientRowInput));
+      if (parsedRecipe.itemsPerBatch && !calculator.batchSettings.itemsPerBatch) {
+        calculator.updateBatchSettings({ itemsPerBatch: String(parsedRecipe.itemsPerBatch) });
+      }
+      await showIngredients(parsedRecipe.ingredients.map(toIngredientRowInput));
       if (shouldMoveToNextStep && selectedStore) {
         document
           .getElementById(INGREDIENT_TABLE_HEADING_ID)
           ?.closest('section')
           ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      if (parsedRecipe.itemsPerBatch && !calculator.batchSettings.itemsPerBatch) {
-        calculator.updateBatchSettings({ itemsPerBatch: String(parsedRecipe.itemsPerBatch) });
       }
     } catch (error) {
       setRecipeErrorMessage(
@@ -84,11 +84,11 @@ export default function RecipeCostCalculator() {
     setSelectedStore(newStore);
     setIsStoreReminderShown(false);
     if (isDifferentStore)
-      calculator.lookUpKrogerPrices(calculator.ingredients, newStore.locationId);
+      void calculator.lookUpKrogerPrices(calculator.ingredients, newStore.locationId);
   }
 
   function lookUpPriceForIngredient(ingredient: IngredientRow) {
-    if (selectedStore) calculator.lookUpKrogerPrices([ingredient], selectedStore.locationId);
+    if (selectedStore) void calculator.lookUpKrogerPrices([ingredient], selectedStore.locationId);
   }
 
   function handleIngredientNameEditFinished(ingredient: IngredientRow) {
@@ -116,6 +116,7 @@ export default function RecipeCostCalculator() {
 
       <IngredientTable
         ingredients={calculator.ingredients}
+        isGettingPrices={calculator.isGettingPrices}
         ingredientCostsById={calculator.ingredientCostsById}
         ingredientsCost={calculator.batchTotals.ingredientsCost}
         isStoreSelected={selectedStore !== null}

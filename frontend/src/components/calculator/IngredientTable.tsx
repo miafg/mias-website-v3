@@ -5,6 +5,7 @@ import StepCard from './StepCard';
 
 interface IngredientTableProps {
   ingredients: readonly IngredientRow[];
+  isGettingPrices: boolean;
   ingredientCostsById: ReadonlyMap<string, IngredientCost>;
   ingredientsCost: number;
   isStoreSelected: boolean;
@@ -19,6 +20,7 @@ interface IngredientTableProps {
 
 export default function IngredientTable({
   ingredients,
+  isGettingPrices,
   ingredientCostsById,
   ingredientsCost,
   isStoreSelected,
@@ -45,7 +47,11 @@ export default function IngredientTable({
         </button>
       }
     >
-      {ingredients.length === 0 ? (
+      {isGettingPrices ? (
+        <p className="empty-state" role="status">
+          Getting prices for {ingredients.length} ingredients…
+        </p>
+      ) : ingredients.length === 0 ? (
         <p className="empty-state">
           No ingredients yet. Paste a recipe and click Get ingredient prices, try the example, or
           add ingredients by hand.

@@ -19,6 +19,8 @@ export const MARKUP_SLIDER = { minimum: 0, maximum: 200, step: 5 } as const;
 
 export const MARKUP_TYPED_MAXIMUM = 1000;
 
+export const MINIMUM_PRODUCT_SEARCH_TERM_LENGTH = 2;
+
 export const STORE_ZIP_CODE_INPUT_ID = 'zip-code';
 
 export const INGREDIENT_TABLE_HEADING_ID = 'step-3-heading';

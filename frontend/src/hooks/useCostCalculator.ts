@@ -1,5 +1,9 @@
 import { useMemo, useState } from 'react';
-import { DEFAULT_BATCH_SETTINGS, EMPTY_INGREDIENT_ROW } from '../constants/calculator';
+import {
+  DEFAULT_BATCH_SETTINGS,
+  EMPTY_INGREDIENT_ROW,
+  MINIMUM_PRODUCT_SEARCH_TERM_LENGTH,
+} from '../constants/calculator';
 import { searchKrogerProducts } from '../lib/apiClient';
 import { calculateBatchTotals, calculateIngredientCost } from '../lib/costMath';
 import { applyIngredientChanges, createIngredientRow } from '../lib/ingredientWeight';
@@ -14,6 +18,7 @@ import type { BatchSettings, IngredientRow, IngredientRowInput } from '../types/
 export function useCostCalculator(ingredientWeights: readonly IngredientWeightReference[]) {
   const [ingredients, setIngredients] = useState<IngredientRow[]>([]);
   const [batchSettings, setBatchSettings] = useState<BatchSettings>(DEFAULT_BATCH_SETTINGS);
+  const [isGettingPrices, setIsGettingPrices] = useState(false);
 
   const ingredientCostsById = useMemo(
     () =>
@@ -63,28 +68,48 @@ export function useCostCalculator(ingredientWeights: readonly IngredientWeightRe
     return createdIngredients;
   }
 
-  function lookUpKrogerPrices(ingredientsToPrice: readonly IngredientRow[], locationId: string) {
-    for (const ingredient of ingredientsToPrice) {
-      const searchTerm = (ingredient.groceryProductSearchTerm || ingredient.name).trim();
-      if (searchTerm.length < 2) continue;
+  async function lookUpKrogerPrices(
+    ingredientsToPrice: readonly IngredientRow[],
+    locationId: string,
+  ): Promise<void> {
+    const searchableIngredients = ingredientsToPrice
+      .map((ingredient) => ({
+        ingredient,
+        searchTerm: (ingredient.groceryProductSearchTerm || ingredient.name).trim(),
+      }))
+      .filter(({ searchTerm }) => searchTerm.length >= MINIMUM_PRODUCT_SEARCH_TERM_LENGTH);
+    if (searchableIngredients.length === 0) return;
 
-      transformIngredient(ingredient.id, (currentIngredient) => ({
-        ...currentIngredient,
-        krogerLookupStatus: 'searching',
-      }));
-      searchKrogerProducts(searchTerm, locationId)
-        .then((products) =>
-          transformIngredient(ingredient.id, (currentIngredient) =>
-            applyKrogerSearchResults(currentIngredient, products),
-          ),
-        )
-        .catch(() =>
-          transformIngredient(ingredient.id, (currentIngredient) => ({
-            ...currentIngredient,
-            krogerLookupStatus: 'failed',
-          })),
-        );
-    }
+    const searchedIngredientIds = new Set(
+      searchableIngredients.map(({ ingredient }) => ingredient.id),
+    );
+    const isPricingSeveralIngredients = searchableIngredients.length > 1;
+    if (isPricingSeveralIngredients) setIsGettingPrices(true);
+    setIngredients((currentIngredients) =>
+      currentIngredients.map((ingredient) =>
+        searchedIngredientIds.has(ingredient.id)
+          ? { ...ingredient, krogerLookupStatus: 'searching' }
+          : ingredient,
+      ),
+    );
+
+    const searchResults = await Promise.allSettled(
+      searchableIngredients.map(({ searchTerm }) => searchKrogerProducts(searchTerm, locationId)),
+    );
+    const searchResultsById = new Map(
+      searchableIngredients.map(({ ingredient }, index) => [ingredient.id, searchResults[index]]),
+    );
+
+    setIngredients((currentIngredients) =>
+      currentIngredients.map((ingredient) => {
+        const searchResult = searchResultsById.get(ingredient.id);
+        if (!searchResult) return ingredient;
+        return searchResult.status === 'fulfilled'
+          ? applyKrogerSearchResults(ingredient, searchResult.value)
+          : { ...ingredient, krogerLookupStatus: 'failed' };
+      }),
+    );
+    if (isPricingSeveralIngredients) setIsGettingPrices(false);
   }
 
   function chooseKrogerProduct(ingredientId: string, productId: string | null) {
@@ -101,6 +126,7 @@ export function useCostCalculator(ingredientWeights: readonly IngredientWeightRe
 
   return {
     ingredients,
+    isGettingPrices,
     ingredientCostsById,
     batchSettings,
     batchTotals,
