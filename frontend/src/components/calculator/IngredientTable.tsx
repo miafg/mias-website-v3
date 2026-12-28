@@ -47,8 +47,8 @@ export default function IngredientTable({
     >
       {ingredients.length === 0 ? (
         <p className="empty-state">
-          No ingredients yet. Paste a recipe and click Calculate costs, try the example, or add
-          ingredients by hand.
+          No ingredients yet. Paste a recipe and click Get ingredient prices, try the example, or
+          add ingredients by hand.
         </p>
       ) : (
         <div className="table-scroll">

@@ -52,7 +52,7 @@ export default function RecipeInputCard({
           disabled={isReadingRecipe || recipeText.trim() === ''}
           onClick={() => onCalculateCosts(recipeText)}
         >
-          {isReadingRecipe ? 'Calculating…' : 'Calculate costs'}
+          {isReadingRecipe ? 'Getting prices…' : 'Get ingredient prices'}
         </button>
         <button
           type="button"
