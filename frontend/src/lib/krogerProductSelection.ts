@@ -196,6 +196,7 @@ export function findSelectedKrogerProduct(ingredient: IngredientRow): KrogerProd
 export function selectKrogerProduct(
   ingredient: IngredientRow,
   productId: string | null,
+  isChosenByUser = true,
 ): IngredientRow {
   const selectedProduct =
     ingredient.krogerProducts.find((product) => product.productId === productId) ?? null;
@@ -213,8 +214,19 @@ export function selectKrogerProduct(
     isCountedIngredient(ingredient),
   );
   const krogerPrice = selectedProduct.currentPrice;
-  const shouldUseKrogerPrice = !ingredient.isPriceEnteredByUser && krogerPrice !== null;
 
+  if (isChosenByUser) {
+    return {
+      ...ingredient,
+      selectedKrogerProductId: selectedProduct.productId,
+      packageSize: parsedPackageSize ? String(parsedPackageSize.size) : '',
+      packageUnit: parsedPackageSize ? parsedPackageSize.unit : ingredient.packageUnit,
+      packagePrice: krogerPrice === null ? '' : krogerPrice.toFixed(2),
+      isPriceEnteredByUser: false,
+    };
+  }
+
+  const shouldUseKrogerPrice = !ingredient.isPriceEnteredByUser && krogerPrice !== null;
   return {
     ...ingredient,
     selectedKrogerProductId: selectedProduct.productId,
@@ -236,7 +248,7 @@ export function applyKrogerSearchResults(
   };
   const bestProduct = chooseBestKrogerProduct(ingredientWithProducts, products);
   return bestProduct
-    ? selectKrogerProduct(ingredientWithProducts, bestProduct.productId)
+    ? selectKrogerProduct(ingredientWithProducts, bestProduct.productId, false)
     : ingredientWithProducts;
 }
 
