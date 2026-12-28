@@ -6,6 +6,7 @@ import { formatCurrency } from './formatCurrency';
 import { parsePackageSize } from './parsePackageSize';
 import {
   ADD_IN_MARKER_WORDS,
+  EGG_NAME_PATTERN,
   FLAVOR_ONLY_MARKER_WORDS,
   MINIMUM_SEARCH_WORD_LENGTH,
 } from '../constants/productMatching';
@@ -52,11 +53,17 @@ function isProductTheIngredientItself(
   return containsAllWords(mainNameWords, productTypeWords) && !isOnlyFlavoredWithIngredient;
 }
 
+function isCountedIngredient(ingredient: IngredientRow): boolean {
+  return (
+    UNIT_DEFINITIONS[ingredient.unit].family === 'count' || EGG_NAME_PATTERN.test(ingredient.name)
+  );
+}
+
 function calculateRecipeCostWithProduct(
   ingredient: IngredientRow,
   product: KrogerProduct,
 ): number | null {
-  const parsedPackageSize = parsePackageSize(product.sizeText);
+  const parsedPackageSize = parsePackageSize(product.sizeText, isCountedIngredient(ingredient));
   if (!parsedPackageSize || product.currentPrice === null) return null;
   const ingredientCost = calculateIngredientCost({
     ...ingredient,
@@ -201,7 +208,10 @@ export function selectKrogerProduct(
     };
   }
 
-  const parsedPackageSize = parsePackageSize(selectedProduct.sizeText);
+  const parsedPackageSize = parsePackageSize(
+    selectedProduct.sizeText,
+    isCountedIngredient(ingredient),
+  );
   const krogerPrice = selectedProduct.currentPrice;
   const shouldUseKrogerPrice = !ingredient.isPriceEnteredByUser && krogerPrice !== null;
 

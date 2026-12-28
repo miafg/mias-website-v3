@@ -18,6 +18,11 @@ describe('parsePackageSize', () => {
     expect(parsedPackageSize?.size).toBeCloseTo(expectedPackageSize.size);
   });
 
+  it('uses the count when the recipe counts the ingredient', () => {
+    expect(parsePackageSize('18 ct / 36 oz', true)).toEqual({ size: 18, unit: 'each' });
+    expect(parsePackageSize('5 lb', true)).toEqual({ size: 5, unit: 'lb' });
+  });
+
   it('returns null when there is no size', () => {
     expect(parsePackageSize('Family pack')).toBeNull();
     expect(parsePackageSize('')).toBeNull();

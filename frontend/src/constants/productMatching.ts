@@ -9,3 +9,5 @@ export const FLAVOR_ONLY_MARKER_WORDS = [
   'scented',
   'infused',
 ] as const;
+
+export const EGG_NAME_PATTERN = /\beggs?\b/i;

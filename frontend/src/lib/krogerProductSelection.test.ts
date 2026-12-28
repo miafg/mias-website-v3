@@ -209,6 +209,27 @@ describe('applyKrogerSearchResults', () => {
     expect(updatedFlour.packagePrice).toBe('2.99');
   });
 
+  it('prices eggs per egg even when the package also lists a weight', () => {
+    const eggs = createIngredientRow({
+      ...flourInput,
+      name: 'Eggs',
+      amount: '50',
+      unit: 'g',
+      estimatedGrams: '50',
+      groceryProductSearchTerm: 'eggs',
+    });
+    const updatedEggs = applyKrogerSearchResults(eggs, [
+      buildProduct({
+        productId: 'eggs-18',
+        description: 'Simple Truth Large Brown Eggs',
+        sizeText: '18 ct / 36 oz',
+        currentPrice: 5.49,
+      }),
+    ]);
+    expect(updatedEggs.packageSize).toBe('18');
+    expect(updatedEggs.packageUnit).toBe('each');
+  });
+
   it('marks the ingredient as having no match when Kroger returns nothing', () => {
     const updatedFlour = applyKrogerSearchResults(createIngredientRow(flourInput), []);
     expect(updatedFlour.krogerLookupStatus).toBe('no-match');

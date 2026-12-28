@@ -16,7 +16,10 @@ function parseNumberOrFraction(text: string): number {
   return Number(text);
 }
 
-export function parsePackageSize(packageSizeText: string | null | undefined): PackageSize | null {
+export function parsePackageSize(
+  packageSizeText: string | null | undefined,
+  shouldPreferCount = false,
+): PackageSize | null {
   if (!packageSizeText) return null;
 
   const matches = [...packageSizeText.matchAll(SIZE_AND_UNIT_PATTERN)]
@@ -28,6 +31,9 @@ export function parsePackageSize(packageSizeText: string | null | undefined): Pa
 
   const [firstMatch, secondMatch] = matches;
   if (!firstMatch) return null;
+
+  const countMatch = matches.find((match) => UNIT_DEFINITIONS[match.unit].family === 'count');
+  if (shouldPreferCount && countMatch) return countMatch;
 
   const isMultipackOfMeasuredItems =
     UNIT_DEFINITIONS[firstMatch.unit].family === 'count' &&
