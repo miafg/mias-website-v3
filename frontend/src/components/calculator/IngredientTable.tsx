@@ -47,7 +47,7 @@ export default function IngredientTable({
     >
       {ingredients.length === 0 ? (
         <p className="empty-state">
-          No ingredients yet. Paste a recipe and click Get ingredients, try the example, or add
+          No ingredients yet. Paste a recipe and click Calculate costs, try the example, or add
           ingredients by hand.
         </p>
       ) : (

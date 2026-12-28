@@ -1,24 +1,36 @@
+import type { ClipboardEvent } from 'react';
 import StepCard from './StepCard';
 
 interface RecipeInputCardProps {
   recipeText: string;
   onRecipeTextChange: (recipeText: string) => void;
-  onGetIngredients: () => void;
+  onCalculateCosts: (recipeText: string) => void;
+  onPasteIntoEmptyRecipe: (pastedRecipeText: string) => void;
   onLoadExample: () => void;
   isReadingRecipe: boolean;
+  storeReminder: string | null;
   errorMessage: string | null;
 }
 
 export default function RecipeInputCard({
   recipeText,
   onRecipeTextChange,
-  onGetIngredients,
+  onCalculateCosts,
+  onPasteIntoEmptyRecipe,
   onLoadExample,
   isReadingRecipe,
+  storeReminder,
   errorMessage,
 }: RecipeInputCardProps) {
+  function handlePaste(pasteEvent: ClipboardEvent<HTMLTextAreaElement>) {
+    const pastedRecipeText = pasteEvent.clipboardData.getData('text');
+    if (recipeText.trim() === '' && pastedRecipeText.trim() !== '') {
+      onPasteIntoEmptyRecipe(pastedRecipeText);
+    }
+  }
+
   return (
-    <StepCard stepNumber={1} title="Paste your recipe" tabTone="yolk">
+    <StepCard stepNumber={2} title="Paste your recipe" tabTone="yolk">
       <div className="field">
         <label htmlFor="recipe-text" className="field__hint">
           The whole recipe or just the ingredients. Duplicate ingredients are combined for you.
@@ -29,6 +41,7 @@ export default function RecipeInputCard({
           rows={6}
           value={recipeText}
           onChange={(changeEvent) => onRecipeTextChange(changeEvent.target.value)}
+          onPaste={handlePaste}
           placeholder="2 cups all-purpose flour&#10;1 cup sugar&#10;…"
         />
       </div>
@@ -37,9 +50,9 @@ export default function RecipeInputCard({
           type="button"
           className="button button--dark"
           disabled={isReadingRecipe || recipeText.trim() === ''}
-          onClick={onGetIngredients}
+          onClick={() => onCalculateCosts(recipeText)}
         >
-          {isReadingRecipe ? 'Reading recipe…' : 'Get ingredients'}
+          {isReadingRecipe ? 'Calculating…' : 'Calculate costs'}
         </button>
         <button
           type="button"
@@ -50,6 +63,7 @@ export default function RecipeInputCard({
           Try an example
         </button>
       </div>
+      {storeReminder && <p className="field__hint">{storeReminder}</p>}
       {errorMessage && (
         <p className="field__error" role="alert">
           {errorMessage}

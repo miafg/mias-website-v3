@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import type { KrogerStore } from '../../../../shared/apiTypes';
 import { ApiRequestError, findKrogerStores } from '../../lib/apiClient';
 import type { SelectedKrogerStore } from '../../types/calculator';
+import { STORE_ZIP_CODE_INPUT_ID } from '../../constants/calculator';
 import StepCard from './StepCard';
 
 function formatStoreLabel(store: KrogerStore): string {
@@ -64,15 +65,15 @@ export default function StorePickerCard({ selectedStore, onSelectStore }: StoreP
         : [];
 
   return (
-    <StepCard stepNumber={2} title="Pick your Kroger store" tabTone="sage">
+    <StepCard stepNumber={1} title="Pick your Kroger store" tabTone="sage">
       <form className="store-picker" onSubmit={searchStoresNearZipCode}>
         <div className="field store-picker__zip">
-          <label htmlFor="zip-code" className="field__label">
+          <label htmlFor={STORE_ZIP_CODE_INPUT_ID} className="field__label">
             ZIP code
           </label>
           <div className="store-picker__zip-row">
             <input
-              id="zip-code"
+              id={STORE_ZIP_CODE_INPUT_ID}
               className="input"
               inputMode="numeric"
               autoComplete="postal-code"

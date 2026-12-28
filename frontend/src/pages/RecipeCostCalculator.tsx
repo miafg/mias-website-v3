@@ -6,8 +6,12 @@ import RecipeInputCard from '../components/calculator/RecipeInputCard';
 import ResultsCard from '../components/calculator/ResultsCard';
 import StickyResultsBar from '../components/calculator/StickyResultsBar';
 import StorePickerCard from '../components/calculator/StorePickerCard';
-import { CALCULATOR_INTRO } from '../constants/calculator';
-import { EXAMPLE_RECIPE_INGREDIENTS, EXAMPLE_RECIPE_TEXT } from '../constants/exampleRecipe';
+import {
+  CALCULATOR_INTRO,
+  STORE_REMINDER_MESSAGE,
+  STORE_ZIP_CODE_INPUT_ID,
+} from '../constants/calculator';
+import { EXAMPLE_RECIPE_TEXT } from '../constants/exampleRecipe';
 import { STORAGE_KEYS } from '../constants/storageKeys';
 import { useCostCalculator } from '../hooks/useCostCalculator';
 import { useIngredientWeights } from '../hooks/useIngredientWeights';
@@ -25,6 +29,7 @@ export default function RecipeCostCalculator() {
   const [recipeText, setRecipeText] = useState('');
   const [isReadingRecipe, setIsReadingRecipe] = useState(false);
   const [recipeErrorMessage, setRecipeErrorMessage] = useState<string | null>(null);
+  const [isStoreReminderShown, setIsStoreReminderShown] = useState(false);
   const [selectedStore, setSelectedStore] = useLocalStorage<SelectedKrogerStore | null>(
     STORAGE_KEYS.selectedKrogerStore,
     null,
@@ -39,11 +44,13 @@ export default function RecipeCostCalculator() {
     }
   }
 
-  async function getIngredientsFromRecipe() {
+  async function calculateCostsFromRecipe(recipeTextToRead: string) {
     setIsReadingRecipe(true);
     setRecipeErrorMessage(null);
+    setIsStoreReminderShown(!selectedStore);
+    if (!selectedStore) document.getElementById(STORE_ZIP_CODE_INPUT_ID)?.focus();
     try {
-      const parsedRecipe = await readRecipeIngredients(recipeText);
+      const parsedRecipe = await readRecipeIngredients(recipeTextToRead);
       showIngredients(parsedRecipe.ingredients.map(toIngredientRowInput));
       if (parsedRecipe.itemsPerBatch && !calculator.batchSettings.itemsPerBatch) {
         calculator.updateBatchSettings({ itemsPerBatch: String(parsedRecipe.itemsPerBatch) });
@@ -57,15 +64,22 @@ export default function RecipeCostCalculator() {
     }
   }
 
+  function calculateCostsAfterPaste(pastedRecipeText: string) {
+    const isTableEmpty = calculator.ingredients.every(
+      (ingredient) => ingredient.name.trim() === '',
+    );
+    if (selectedStore && isTableEmpty) void calculateCostsFromRecipe(pastedRecipeText);
+  }
+
   function loadExampleRecipe() {
     setRecipeText(EXAMPLE_RECIPE_TEXT);
     setRecipeErrorMessage(null);
-    showIngredients(EXAMPLE_RECIPE_INGREDIENTS);
   }
 
   function changeStore(newStore: SelectedKrogerStore) {
     const isDifferentStore = newStore.locationId !== selectedStore?.locationId;
     setSelectedStore(newStore);
+    setIsStoreReminderShown(false);
     if (isDifferentStore)
       calculator.lookUpKrogerPrices(calculator.ingredients, newStore.locationId);
   }
@@ -85,15 +99,17 @@ export default function RecipeCostCalculator() {
         <p className="calculator__description">{CALCULATOR_INTRO.description}</p>
       </header>
 
+      <StorePickerCard selectedStore={selectedStore} onSelectStore={changeStore} />
       <RecipeInputCard
         recipeText={recipeText}
         onRecipeTextChange={setRecipeText}
-        onGetIngredients={getIngredientsFromRecipe}
+        onCalculateCosts={calculateCostsFromRecipe}
+        onPasteIntoEmptyRecipe={calculateCostsAfterPaste}
         onLoadExample={loadExampleRecipe}
         isReadingRecipe={isReadingRecipe}
+        storeReminder={isStoreReminderShown ? STORE_REMINDER_MESSAGE : null}
         errorMessage={recipeErrorMessage}
       />
-      <StorePickerCard selectedStore={selectedStore} onSelectStore={changeStore} />
 
       <IngredientTable
         ingredients={calculator.ingredients}
