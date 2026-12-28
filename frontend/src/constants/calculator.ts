@@ -1,3 +1,4 @@
+import { ROUTES } from './routes';
 import type { BatchSettings, IngredientCostProblem, IngredientRowInput } from '../types/calculator';
 
 export const CALCULATOR_INTRO = {
@@ -17,6 +18,8 @@ export const DEFAULT_BATCH_SETTINGS: BatchSettings = {
 
 export const MARKUP_SLIDER = { minimum: 0, maximum: 200, step: 5 } as const;
 
+export const MARKUP_TYPED_MAXIMUM = 1000;
+
 export const EMPTY_INGREDIENT_ROW: IngredientRowInput = {
   name: '',
   amount: '',
@@ -25,6 +28,8 @@ export const EMPTY_INGREDIENT_ROW: IngredientRowInput = {
   packageSize: '',
   packageUnit: 'lb',
   packagePrice: '',
+  groceryProductSearchTerm: '',
+  preferredBrand: '',
 };
 
 export const INGREDIENT_COST_PROBLEM_LABELS: Record<IngredientCostProblem, string> = {
@@ -39,15 +44,21 @@ export const INGREDIENT_COST_PROBLEM_DESCRIPTIONS: Record<IngredientCostProblem,
   'missing-amount': 'Add the amount used',
   'missing-package-size': 'Add the package size',
   'missing-price': 'Add a price',
-  'needs-weight-estimate': 'Add the weight in grams to compare with the package',
+  'needs-weight-estimate': 'Change the amount to a weight (g or oz) to compare with this package',
   'incompatible-units': "These units can't be compared. Change the package unit.",
 };
 
-export const FREQUENTLY_ASKED_QUESTIONS = [
+export interface FrequentlyAskedQuestion {
+  question: string;
+  answer: string;
+  link?: { label: string; to: string };
+}
+
+export const FREQUENTLY_ASKED_QUESTIONS: readonly FrequentlyAskedQuestion[] = [
   {
     question: 'Where do the prices come from?',
     answer:
-      "Kroger's public product data for the store you choose. When an item is on sale, you'll see the sale price with the regular price beside it.",
+      "Kroger's public product data for the store you choose. For each ingredient we pick the brand your recipe names, or else the option that makes your recipe cheapest. You can switch products anytime, and sale prices show the regular price too.",
   },
   {
     question: 'What if I paid a different price?',
@@ -57,7 +68,8 @@ export const FREQUENTLY_ASKED_QUESTIONS = [
   {
     question: 'How do cups become pounds?',
     answer:
-      'Each ingredient gets an estimated weight (a cup of flour is about 120 grams). Change the grams if your measurement is different, for a more exact cost.',
+      "Behind the scenes, each ingredient gets a weight from King Arthur Baking's ingredient weight chart (a cup of flour is 120 grams), or an AI estimate for anything not on the chart. That's how cups are priced against a bag sold by the pound. For an exact cost, switch the amount's unit to g or oz and enter your own weight.",
+    link: { label: 'See the ingredient weight chart', to: ROUTES.ingredientWeights },
   },
   {
     question: 'What does break-even mean?',
@@ -69,4 +81,4 @@ export const FREQUENTLY_ASKED_QUESTIONS = [
     answer:
       'No. Your recipe stays in this browser tab while you use the page. Only your chosen store is remembered on this device.',
   },
-] as const;
+];

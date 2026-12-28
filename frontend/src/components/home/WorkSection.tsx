@@ -7,7 +7,6 @@ export default function WorkSection() {
     <section id={HOME_SECTION_IDS.work} className="home-section" aria-labelledby="work-heading">
       <div className="section-heading">
         <h2 id="work-heading">{WORK_SECTION_CONTENT.heading}</h2>
-        <p className="section-heading__subheading">{WORK_SECTION_CONTENT.subheading}</p>
       </div>
       <div className="project-grid">
         {PROJECT_CARDS.map((project) => (

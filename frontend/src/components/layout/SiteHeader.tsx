@@ -1,6 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 import { ROUTES } from '../../constants/routes';
-import { HEADER_CALL_TO_ACTION, HEADER_SECTION_LINKS, SITE_NAME } from '../../constants/site';
+import { HEADER_CALL_TO_ACTION, HEADER_NAV_LINKS, SITE_NAME } from '../../constants/site';
 
 export default function SiteHeader() {
   return (
@@ -12,9 +12,9 @@ export default function SiteHeader() {
         </Link>
 
         <nav className="site-nav" aria-label="Main">
-          {HEADER_SECTION_LINKS.map((sectionLink) => (
-            <Link key={sectionLink.label} to={sectionLink.to} className="site-nav__link">
-              {sectionLink.label}
+          {HEADER_NAV_LINKS.map((navLink) => (
+            <Link key={navLink.label} to={navLink.to} className="site-nav__link">
+              {navLink.label}
             </Link>
           ))}
           <NavLink

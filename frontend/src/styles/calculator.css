@@ -16,25 +16,21 @@
   color: var(--color-ink-soft);
 }
 
-.calculator__top-row {
+.calculator__results {
   display: flex;
   flex-wrap: wrap;
-  align-items: stretch;
   gap: 1.75rem;
-}
-
-.calculator__top-row > .step-card {
-  flex: 999 1 30rem;
-  min-width: 0;
-}
-
-.calculator__top-row > .batch-settings {
-  flex: 1 1 20rem;
-  min-width: 0;
-}
-
-.calculator__results {
   scroll-margin-top: var(--space-lg);
+}
+
+.calculator__results > .step-card {
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+
+.calculator__results > .results-card {
+  flex: 1.25 1 24rem;
+  min-width: 0;
 }
 
 .step-card__heading {
@@ -115,22 +111,13 @@
   min-width: 0;
 }
 
-.ingredient-table select.input--unit {
-  width: auto;
-  padding-left: 0.625rem;
+.ingredient-table select.input {
   padding-right: calc(var(--select-chevron-inset) + 1.25rem);
 }
 
-.weight-equivalent {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  color: var(--color-ink-soft);
-  font-weight: 600;
-}
-
-.ingredient-table .input--grams {
-  width: 3.75rem;
+.ingredient-table select.input--unit {
+  width: auto;
+  padding-left: 0.625rem;
 }
 
 .ingredient-table__cost {
@@ -163,18 +150,14 @@
   width: 2.5rem;
 }
 
-.batch-settings {
-  display: flex;
-  flex-direction: column;
-  gap: 1.125rem;
-  padding: var(--space-lg);
-  border-radius: var(--radius-lg);
+.costs-and-profit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1.125rem var(--space-sm);
 }
 
-.field-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-sm);
+.costs-and-profit__markup {
+  grid-column: 1 / -1;
 }
 
 .overhead-input {
@@ -182,94 +165,92 @@
   gap: var(--space-xs);
 }
 
-.slider-label {
+.markup-label {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
+  gap: var(--space-sm);
 }
 
-.slider-label__value {
-  font-weight: 700;
+.markup-label__input {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: 600;
+}
+
+.markup-label__input .input {
+  width: 5rem;
+  text-align: right;
 }
 
 .markup-slider {
   width: 100%;
   height: 1.75rem;
-  accent-color: var(--color-accent);
+  accent-color: var(--color-cocoa);
 }
 
 .results-card {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-lg) var(--space-2xl);
+  flex-direction: column;
+  gap: var(--space-lg);
   padding: var(--space-lg);
   border-radius: var(--radius-lg);
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-cocoa);
+  color: var(--color-card);
 }
 
-.results-card__headline {
-  flex: 1 1 18rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.875rem;
-}
-
-.results-card__details {
-  flex: 1.4 1 20rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.875rem;
-}
-
-.results-card__label {
-  font-family: var(--font-body);
-  font-size: var(--text-small);
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--color-ink-on-dark);
-}
-
-.results-card__price {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.625rem;
-}
-
-.results-card__amount {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(2.5rem, 5vw, 3.25rem);
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-
-.results-card__unit {
-  font-weight: 600;
-  color: var(--color-rice);
-}
-
-.results-card__hint {
-  font-size: var(--text-small);
-  color: var(--color-ink-on-dark);
-}
-
-.results-card__sell-price {
+.results-card__prices {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-sm);
-  padding: var(--space-sm) 0.875rem;
-  border-radius: var(--radius-md);
-  background: var(--color-yolk);
-  color: var(--color-ink);
-  font-weight: 700;
+  gap: var(--space-md);
+  margin: 0;
 }
 
-.results-card__sell-price-amount {
-  white-space: nowrap;
+.results-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.results-card__price {
+  flex: 1 1 11rem;
+  max-width: 15rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.results-card__price-label {
+  padding-left: 3px;
+  font-size: calc(var(--text-small) + 4px);
+  font-weight: 600;
+  color: var(--color-ink-on-dark);
+}
+
+.results-card__price-pill {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0.75rem var(--space-md);
+  border-radius: var(--radius-sm);
+  background: var(--color-salmon);
+  color: var(--color-ink);
+}
+
+.results-card__price-amount {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.results-card__price-unit {
+  font-weight: 700;
 }
 
 .results-card__breakdown {
@@ -295,18 +276,18 @@
 
 .results-card__breakdown .results-card__total {
   padding-top: 0.625rem;
-  border-top: 1px dashed var(--color-line-on-dark);
+  border-top: 1px dashed var(--color-line-on-cocoa);
   font-weight: 700;
 }
 
 .results-card__breakdown .results-card__total dt {
-  color: var(--color-paper);
+  color: var(--color-card);
 }
 
 .results-card__notice {
   padding: 0.625rem var(--space-sm);
   border-radius: var(--radius-sm);
-  background: var(--color-ink-raised);
+  background: var(--color-cocoa-raised);
   font-size: 0.8125rem;
 }
 
@@ -391,4 +372,70 @@
 .sticky-results-bar__link {
   font-size: 0.8125rem;
   font-weight: 600;
+}
+
+.store-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-md);
+}
+
+.store-picker__zip {
+  flex: 0 1 18rem;
+}
+
+.store-picker__zip-row {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.store-picker__zip-row .input {
+  width: 7rem;
+}
+
+.store-picker__store {
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+
+.ingredient-table__name-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.product-picker__select {
+  width: 100%;
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+}
+
+.ingredient-table .product-picker__select {
+  min-height: 2rem;
+  font-size: 0.75rem;
+}
+
+.product-picker__status {
+  max-width: 17rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+}
+
+.product-picker__status--problem {
+  color: var(--color-accent-strong);
+}
+
+.price-note {
+  margin-top: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+}
+
+.price-note--sale {
+  color: var(--color-ink);
+  font-weight: 700;
 }

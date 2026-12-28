@@ -12,6 +12,7 @@ const sampleModelOutput = {
       unit: 'cup',
       estimatedGrams: 400,
       groceryProductSearchTerm: 'all purpose flour',
+      preferredBrand: null,
     },
     {
       name: 'Large egg',
@@ -19,6 +20,7 @@ const sampleModelOutput = {
       unit: 'each',
       estimatedGrams: 50,
       groceryProductSearchTerm: 'large eggs',
+      preferredBrand: "Eggland's Best",
     },
   ],
 };
@@ -152,6 +154,38 @@ describe('POST /api/parse-recipe', () => {
   });
 });
 
+describe('reference weights', () => {
+  it("replaces the AI's gram estimate with King Arthur's weight when the ingredient matches", async () => {
+    stubOpenAiReturning({
+      itemsPerBatch: null,
+      ingredients: [
+        {
+          name: 'Light brown sugar',
+          amount: 0.25,
+          unit: 'cup',
+          estimatedGrams: 55,
+          groceryProductSearchTerm: 'light brown sugar',
+          preferredBrand: null,
+        },
+        {
+          name: 'Cardamom seeds',
+          amount: 5,
+          unit: 'tsp',
+          estimatedGrams: 10,
+          groceryProductSearchTerm: 'cardamom',
+          preferredBrand: null,
+        },
+      ],
+    });
+    const response = await handleParseRecipeRequest(buildParseRequest({ recipeText: 'sugar' }));
+    const { ingredients } = (await response.json()) as {
+      ingredients: { name: string; estimatedGrams: number }[];
+    };
+    expect(ingredients[0]?.estimatedGrams).toBe(53);
+    expect(ingredients[1]?.estimatedGrams).toBe(10);
+  });
+});
+
 describe('validateParsedRecipe', () => {
   it('normalizes units and drops ingredients that are missing a name, amount or unit', () => {
     const validatedRecipe = validateParsedRecipe({
@@ -189,6 +223,7 @@ describe('validateParsedRecipe', () => {
         unit: 'tbsp',
         estimatedGrams: 25,
         groceryProductSearchTerm: 'Sugar',
+        preferredBrand: null,
       },
     ]);
   });

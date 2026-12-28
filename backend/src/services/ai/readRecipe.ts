@@ -1,4 +1,6 @@
 import type { ParseRecipeResponse } from '../../../../shared/apiTypes.js';
+import { estimateGramsFromReference } from '../../../../shared/ingredientWeightLookup.js';
+import { INGREDIENT_WEIGHTS_BY_KEY } from '../../config/ingredientWeights.js';
 import { getAiApiKey, getAiModelName, getConfiguredAiProvider } from '../../config/env.js';
 import { USER_FACING_ERROR_MESSAGES } from '../../config/messages.js';
 import { ApiError } from '../../utils/http.js';
@@ -22,5 +24,20 @@ export async function readRecipe(
       ? await readRecipeWithOpenAi(recipeText, apiKey, modelName)
       : await readRecipeWithAnthropic(recipeText, apiKey, modelName);
 
-  return validateParsedRecipe(modelOutput);
+  const parsedRecipe = validateParsedRecipe(modelOutput);
+  const ingredientWeights = Object.values(INGREDIENT_WEIGHTS_BY_KEY);
+  return {
+    ...parsedRecipe,
+    ingredients: parsedRecipe.ingredients.map((ingredient) => {
+      const referenceGrams = estimateGramsFromReference(
+        [ingredient.name, ingredient.groceryProductSearchTerm],
+        ingredient.amount,
+        ingredient.unit,
+        ingredientWeights,
+      );
+      return referenceGrams === null
+        ? ingredient
+        : { ...ingredient, estimatedGrams: Math.round(referenceGrams) };
+    }),
+  };
 }

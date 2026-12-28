@@ -3,13 +3,19 @@ import StepCard from './StepCard';
 interface RecipeInputCardProps {
   recipeText: string;
   onRecipeTextChange: (recipeText: string) => void;
+  onGetIngredients: () => void;
   onLoadExample: () => void;
+  isReadingRecipe: boolean;
+  errorMessage: string | null;
 }
 
 export default function RecipeInputCard({
   recipeText,
   onRecipeTextChange,
+  onGetIngredients,
   onLoadExample,
+  isReadingRecipe,
+  errorMessage,
 }: RecipeInputCardProps) {
   return (
     <StepCard stepNumber={1} title="Paste your recipe" tabTone="yolk">
@@ -27,14 +33,28 @@ export default function RecipeInputCard({
         />
       </div>
       <div className="button-row">
-        <button type="button" className="button button--outline" onClick={onLoadExample}>
+        <button
+          type="button"
+          className="button button--dark"
+          disabled={isReadingRecipe || recipeText.trim() === ''}
+          onClick={onGetIngredients}
+        >
+          {isReadingRecipe ? 'Reading recipe…' : 'Get ingredients'}
+        </button>
+        <button
+          type="button"
+          className="button button--outline"
+          disabled={isReadingRecipe}
+          onClick={onLoadExample}
+        >
           Try an example
         </button>
       </div>
-      <p className="field__hint">
-        Reading pasted recipes automatically is coming soon. For now, try the example or add
-        ingredients below.
-      </p>
+      {errorMessage && (
+        <p className="field__error" role="alert">
+          {errorMessage}
+        </p>
+      )}
     </StepCard>
   );
 }

@@ -12,7 +12,7 @@ For the Dough:
 2 teaspoons cardamom seeds, crushed
 1 teaspoon salt
 ¼ cup granulated sugar
-3 cups + 2 tablespoons all-purpose flour
+3 cups + 2 tablespoons King Arthur all-purpose flour
 1 large egg
 All of the tangzhong, cooled
 
@@ -31,7 +31,9 @@ For the Syrup and Cardamom Sugar:
 
 export const EXAMPLE_RECIPE_INGREDIENTS: readonly IngredientRowInput[] = [
   {
-    name: 'All-purpose flour',
+    name: 'King Arthur all-purpose flour',
+    groceryProductSearchTerm: 'king arthur all purpose flour',
+    preferredBrand: 'King Arthur',
     amount: '3.33',
     unit: 'cup',
     estimatedGrams: '400',
@@ -41,6 +43,8 @@ export const EXAMPLE_RECIPE_INGREDIENTS: readonly IngredientRowInput[] = [
   },
   {
     name: 'Unsalted butter',
+    groceryProductSearchTerm: 'unsalted butter',
+    preferredBrand: '',
     amount: '14',
     unit: 'tbsp',
     estimatedGrams: '198',
@@ -50,6 +54,8 @@ export const EXAMPLE_RECIPE_INGREDIENTS: readonly IngredientRowInput[] = [
   },
   {
     name: 'Whole milk',
+    groceryProductSearchTerm: 'whole milk',
+    preferredBrand: '',
     amount: '13',
     unit: 'tbsp',
     estimatedGrams: '',
@@ -59,6 +65,8 @@ export const EXAMPLE_RECIPE_INGREDIENTS: readonly IngredientRowInput[] = [
   },
   {
     name: 'Large egg',
+    groceryProductSearchTerm: 'large eggs',
+    preferredBrand: '',
     amount: '1',
     unit: 'each',
     estimatedGrams: '',
@@ -68,6 +76,8 @@ export const EXAMPLE_RECIPE_INGREDIENTS: readonly IngredientRowInput[] = [
   },
   {
     name: 'Granulated sugar',
+    groceryProductSearchTerm: 'granulated sugar',
+    preferredBrand: '',
     amount: '7',
     unit: 'tbsp',
     estimatedGrams: '88',
@@ -77,6 +87,8 @@ export const EXAMPLE_RECIPE_INGREDIENTS: readonly IngredientRowInput[] = [
   },
   {
     name: 'Light brown sugar',
+    groceryProductSearchTerm: 'light brown sugar',
+    preferredBrand: '',
     amount: '0.25',
     unit: 'cup',
     estimatedGrams: '53',
@@ -86,6 +98,8 @@ export const EXAMPLE_RECIPE_INGREDIENTS: readonly IngredientRowInput[] = [
   },
   {
     name: 'Instant yeast',
+    groceryProductSearchTerm: 'instant yeast',
+    preferredBrand: '',
     amount: '2',
     unit: 'tsp',
     estimatedGrams: '6',
@@ -95,6 +109,8 @@ export const EXAMPLE_RECIPE_INGREDIENTS: readonly IngredientRowInput[] = [
   },
   {
     name: 'Salt',
+    groceryProductSearchTerm: 'salt',
+    preferredBrand: '',
     amount: '1',
     unit: 'tsp',
     estimatedGrams: '6',
@@ -104,6 +120,8 @@ export const EXAMPLE_RECIPE_INGREDIENTS: readonly IngredientRowInput[] = [
   },
   {
     name: 'Cardamom seeds',
+    groceryProductSearchTerm: 'cardamom',
+    preferredBrand: '',
     amount: '5',
     unit: 'tsp',
     estimatedGrams: '10',
@@ -113,6 +131,8 @@ export const EXAMPLE_RECIPE_INGREDIENTS: readonly IngredientRowInput[] = [
   },
   {
     name: 'Light corn syrup',
+    groceryProductSearchTerm: 'light corn syrup',
+    preferredBrand: '',
     amount: '3',
     unit: 'tbsp',
     estimatedGrams: '',

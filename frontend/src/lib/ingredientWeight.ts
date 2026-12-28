@@ -1,15 +1,10 @@
+import { estimateGramsFromReference } from '../../../shared/ingredientWeightLookup';
+import type { IngredientWeightReference } from '../../../shared/ingredientWeightTypes';
 import { UNIT_DEFINITIONS, type UnitName } from '../../../shared/units';
 import type { IngredientRow, IngredientRowInput } from '../types/calculator';
 import { parsePositiveNumber } from './numberInput';
 
 const AMOUNT_DECIMAL_PLACES = 2;
-
-export function isWeightNeededToCompare(recipeUnit: UnitName, packageUnit: UnitName): boolean {
-  return (
-    UNIT_DEFINITIONS[recipeUnit].family !== 'mass' &&
-    UNIT_DEFINITIONS[packageUnit].family === 'mass'
-  );
-}
 
 function formatAmount(amount: number): string {
   return String(Number(amount.toFixed(AMOUNT_DECIMAL_PLACES)));
@@ -29,31 +24,62 @@ function deriveGramsPerMillilitreOrItem(
   return amountInBaseUnits && estimatedGrams ? estimatedGrams / amountInBaseUnits : null;
 }
 
+function convertAmountToUnit(ingredient: IngredientRow, newUnit: UnitName): number | null {
+  const previousAmount = parsePositiveNumber(ingredient.amount);
+  if (!previousAmount) return null;
+
+  const previousUnitDefinition = UNIT_DEFINITIONS[ingredient.unit];
+  const newUnitDefinition = UNIT_DEFINITIONS[newUnit];
+  const amountInPreviousBaseUnits = previousAmount * previousUnitDefinition.amountInBaseUnit;
+
+  if (previousUnitDefinition.family === newUnitDefinition.family) {
+    return amountInPreviousBaseUnits / newUnitDefinition.amountInBaseUnit;
+  }
+
+  const gramsPerMillilitreOrItem = ingredient.gramsPerMillilitreOrItem;
+  if (!gramsPerMillilitreOrItem) return null;
+  if (newUnitDefinition.family === 'mass') {
+    return (
+      (amountInPreviousBaseUnits * gramsPerMillilitreOrItem) / newUnitDefinition.amountInBaseUnit
+    );
+  }
+  if (previousUnitDefinition.family === 'mass') {
+    return (
+      amountInPreviousBaseUnits / gramsPerMillilitreOrItem / newUnitDefinition.amountInBaseUnit
+    );
+  }
+  return null;
+}
+
 export function createIngredientRow(ingredientInput: IngredientRowInput): IngredientRow {
   return {
     ...ingredientInput,
     id: crypto.randomUUID(),
     gramsPerMillilitreOrItem: deriveGramsPerMillilitreOrItem(ingredientInput),
+    krogerLookupStatus: 'not-searched',
+    krogerProducts: [],
+    selectedKrogerProductId: null,
+    isPriceEnteredByUser: false,
   };
 }
 
-export function applyIngredientChanges(
+function applyChangesKeepingWeightInSync(
   ingredient: IngredientRow,
   changes: Partial<IngredientRowInput>,
 ): IngredientRow {
   const updatedIngredient: IngredientRow = { ...ingredient, ...changes };
+  if (changes.packagePrice !== undefined) updatedIngredient.isPriceEnteredByUser = true;
+  if (changes.name !== undefined) {
+    updatedIngredient.groceryProductSearchTerm = changes.name;
+    updatedIngredient.krogerLookupStatus = 'not-searched';
+  }
   const gramsPerMillilitreOrItem = ingredient.gramsPerMillilitreOrItem;
   const isUnitChange = changes.unit !== undefined && changes.unit !== ingredient.unit;
 
   if (isUnitChange && changes.unit) {
-    const previousAmount = parsePositiveNumber(ingredient.amount);
-    const staysInSameFamily =
-      UNIT_DEFINITIONS[ingredient.unit].family === UNIT_DEFINITIONS[changes.unit].family;
-    if (previousAmount && staysInSameFamily) {
-      updatedIngredient.amount = formatAmount(
-        (previousAmount * UNIT_DEFINITIONS[ingredient.unit].amountInBaseUnit) /
-          UNIT_DEFINITIONS[changes.unit].amountInBaseUnit,
-      );
+    const convertedAmount = convertAmountToUnit(ingredient, changes.unit);
+    if (convertedAmount !== null) {
+      updatedIngredient.amount = formatAmount(convertedAmount);
       return updatedIngredient;
     }
   }
@@ -87,4 +113,31 @@ export function applyIngredientChanges(
   }
 
   return updatedIngredient;
+}
+
+export function applyIngredientChanges(
+  ingredient: IngredientRow,
+  changes: Partial<IngredientRowInput>,
+  ingredientWeights: readonly IngredientWeightReference[] = [],
+): IngredientRow {
+  const updatedIngredient = applyChangesKeepingWeightInSync(ingredient, changes);
+  const shouldUseReferenceWeight =
+    changes.name !== undefined || updatedIngredient.gramsPerMillilitreOrItem === null;
+  const amount = parsePositiveNumber(updatedIngredient.amount);
+  if (!shouldUseReferenceWeight || !amount) return updatedIngredient;
+
+  const referenceGrams = estimateGramsFromReference(
+    [updatedIngredient.name],
+    amount,
+    updatedIngredient.unit,
+    ingredientWeights,
+  );
+  if (referenceGrams === null) return updatedIngredient;
+
+  const amountInBaseUnits = getAmountInBaseUnits(updatedIngredient);
+  return {
+    ...updatedIngredient,
+    estimatedGrams: String(Math.round(referenceGrams)),
+    gramsPerMillilitreOrItem: amountInBaseUnits ? referenceGrams / amountInBaseUnits : null,
+  };
 }

@@ -13,6 +13,12 @@ function buildIngredient(overrides: Partial<IngredientRow>): IngredientRow {
     packageSize: '1',
     packageUnit: 'cup',
     packagePrice: '1',
+    groceryProductSearchTerm: '',
+    preferredBrand: '',
+    krogerLookupStatus: 'not-searched',
+    krogerProducts: [],
+    selectedKrogerProductId: null,
+    isPriceEnteredByUser: false,
     ...overrides,
   };
 }

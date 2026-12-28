@@ -5,15 +5,10 @@ export const SITE_DOMAIN = 'miafroehlinggallier.com';
 
 export const HOME_SECTION_IDS = {
   work: 'work',
-  about: 'about',
   contact: 'contact',
 } as const;
 
-export const HEADER_SECTION_LINKS = [
-  { label: 'Work', to: `${ROUTES.home}#${HOME_SECTION_IDS.work}` },
-  { label: 'About', to: `${ROUTES.home}#${HOME_SECTION_IDS.about}` },
-  { label: 'Contact', to: `${ROUTES.home}#${HOME_SECTION_IDS.contact}` },
-] as const;
+export const HEADER_NAV_LINKS = [{ label: 'About', to: ROUTES.home }] as const;
 
 export const HEADER_CALL_TO_ACTION = {
   label: 'Recipe calculator',

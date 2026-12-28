@@ -2,6 +2,7 @@ import type { ParsedIngredient, ParseRecipeResponse } from '../../../../shared/a
 import { normalizeUnitName } from '../../../../shared/units.js';
 import {
   PARSED_INGREDIENTS_MAX_COUNT,
+  PREFERRED_BRAND_MAX_CHARACTERS,
   PRODUCT_SEARCH_TERM_MAX_CHARACTERS,
 } from '../../config/constants.js';
 import { USER_FACING_ERROR_MESSAGES } from '../../config/messages.js';
@@ -33,6 +34,9 @@ function validateIngredient(candidate: unknown): ParsedIngredient | null {
     unit,
     estimatedGrams: readPositiveNumber(ingredientFields.estimatedGrams),
     groceryProductSearchTerm: groceryProductSearchTerm.slice(0, PRODUCT_SEARCH_TERM_MAX_CHARACTERS),
+    preferredBrand:
+      readTrimmedText(ingredientFields.preferredBrand).slice(0, PREFERRED_BRAND_MAX_CHARACTERS) ||
+      null,
   };
 }
 

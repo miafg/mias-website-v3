@@ -69,8 +69,34 @@ All server code lives in `backend/`; each file in `api/` is a thin entry point.
 | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `GET /api/health`                                               | Which services are configured (never the secret values)                                                                                                                        |
 | `POST /api/parse-recipe`                                        | Body `{ "recipeText": "..." }`. Returns combined ingredients with amounts, units, estimated grams and a grocery search term. Uses OpenAI (or Claude) with a strict JSON schema |
+| `GET /api/ingredient-weights`                                   | The King Arthur ingredient weight chart used by the calculator and the weights page. Cached for a day                                                                          |
 | `GET /api/kroger/stores?zipCode=48201`                          | Kroger stores near a ZIP code. Cached for a day                                                                                                                                |
-| `GET /api/kroger/products?searchTerm=flour&locationId=01800123` | Products and prices at one store, priced items first, sale price when on sale. Cached for an hour                                                                              |
+| `GET /api/kroger/products?searchTerm=flour&locationId=01800123` | Up to 10 products and prices at one store, priced items first, sale price when on sale. Cached for an hour                                                                     |
+
+**Ingredient weights** (`backend/src/config/ingredientWeights.ts`): a fixed dictionary of cup,
+tablespoon and teaspoon weights from the
+[King Arthur Baking Ingredient Weight Chart](https://www.kingarthurbaking.com/learn/ingredient-weight-chart),
+checked on 2026-12-16 and pinned by `backend/tests/ingredientWeights.test.ts`. When an ingredient
+matches, its weight replaces the AI's estimate (on the server for pasted recipes, in the browser
+for hand-added rows); anything not on the chart (cardamom, for example) keeps the AI estimate.
+`GET /api/ingredient-weights` serves the dictionary to the `/tools/ingredient-weights` page.
+
+**Non-food products are filtered out** on the server (`backend/src/config/productFilters.ts`):
+anything Kroger files under a non-food category or department (beauty, household, pet, pharmacy…)
+or whose name contains words like "body wash" or "supplement". Products without category data are
+kept unless their name matches.
+
+**How the calculator picks a Kroger product** (`frontend/src/lib/krogerProductSelection.ts`):
+
+1. Only products that _are_ the ingredient are listed: the ingredient's words must appear in the
+   main part of the name, before any "with" ("Slices with Cardamom" is cheese), and the name can't
+   be "flavored" or "scented" with it. Plurals match ("eggs" = "egg"). If nothing qualifies, it
+   falls back to products that mention the ingredient, then to everything.
+2. The dropdown is sorted cheapest-for-this-recipe first (price per unit used, not shelf price).
+3. A brand named in the recipe wins; otherwise the first (cheapest) product is chosen.
+
+Matching words live in `frontend/src/constants/productMatching.ts`. Users can switch products on
+any row.
 
 Safeguards: recipes are capped at 8,000 characters; each visitor gets 20 recipe reads and 400 Kroger
 lookups per hour (best-effort, per server instance); errors return friendly messages and never
