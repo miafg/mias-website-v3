@@ -8,8 +8,6 @@ export const INGREDIENT_WEIGHTS_PAGE = {
   searchPlaceholder: 'e.g. brown sugar',
   noResultsMessage: 'No ingredients match that search.',
   loadFailedMessage: "Couldn't load the chart. Please refresh the page.",
-  measuringNote:
-    'Brown sugar is measured packed. Weights are averages, so for the most consistent results, weigh with a kitchen scale.',
 } as const;
 
 export const INGREDIENT_WEIGHT_CATEGORY_ORDER: readonly IngredientWeightCategory[] = [

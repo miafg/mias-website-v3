@@ -47,7 +47,6 @@ export default function IngredientWeights() {
             <a href={ingredientWeightsState.data.source.url} target="_blank" rel="noreferrer">
               {ingredientWeightsState.data.source.name}
             </a>
-            . {INGREDIENT_WEIGHTS_PAGE.measuringNote}
           </p>
         )}
       </header>
