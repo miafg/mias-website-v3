@@ -80,7 +80,7 @@ export const FREQUENTLY_ASKED_QUESTIONS: readonly FrequentlyAskedQuestion[] = [
   {
     question: 'What if I paid a different price?',
     answer:
-      'Type your price over the one shown. Your number is used for every calculation, and you can switch back at any time.',
+      "Type your price over the one shown. Your number is used for every calculation. Picking a different product from the list fills in that product's size and price instead.",
   },
   {
     question: 'Do you save my recipe?',
