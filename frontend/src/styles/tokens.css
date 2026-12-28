@@ -22,6 +22,7 @@
   /* Focus */
   --color-focus-ring: #3b2e28;
   --color-focus-glow: rgb(239 199 61 / 60%);
+  --color-missing-info-glow: rgb(229 72 63 / 35%);
 
   /* Food colors */
   --color-orange: #eb6c3a;

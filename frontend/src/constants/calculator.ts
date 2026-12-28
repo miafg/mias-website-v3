@@ -38,11 +38,24 @@ export const EMPTY_INGREDIENT_ROW: IngredientRowInput = {
 };
 
 export const INGREDIENT_COST_PROBLEM_LABELS: Record<IngredientCostProblem, string> = {
-  'missing-amount': 'Add info',
-  'missing-package-size': 'Add info',
-  'missing-price': 'Add info',
-  'needs-weight-estimate': 'Add info',
+  'missing-amount': 'Info needed',
+  'missing-package-size': 'Info needed',
+  'missing-price': 'Info needed',
+  'needs-weight-estimate': 'Info needed',
   'incompatible-units': 'Check units',
+};
+
+export type IngredientRowField =
+  'amount' | 'amountUnit' | 'packageSize' | 'packageUnit' | 'packagePrice';
+
+export const NUMBER_FIELDS_NEEDED_FOR_COST = ['amount', 'packageSize', 'packagePrice'] as const;
+
+export const FIELDS_NEEDING_INFO_BY_PROBLEM: Record<IngredientCostProblem, IngredientRowField[]> = {
+  'missing-amount': ['amount'],
+  'missing-package-size': ['packageSize'],
+  'missing-price': ['packagePrice'],
+  'needs-weight-estimate': ['amountUnit'],
+  'incompatible-units': ['amountUnit', 'packageUnit'],
 };
 
 export const INGREDIENT_COST_PROBLEM_DESCRIPTIONS: Record<IngredientCostProblem, string> = {

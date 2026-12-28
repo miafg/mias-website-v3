@@ -316,3 +316,9 @@ textarea.input {
   text-underline-offset: 2px;
   cursor: pointer;
 }
+
+.input--missing-info:not(:focus-visible) {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--color-missing-info-glow);
+}
