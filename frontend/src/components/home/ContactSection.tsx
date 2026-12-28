@@ -12,22 +12,24 @@ export default function ContactSection() {
       className="info-panel tone-salmon"
       aria-labelledby="contact-heading"
     >
-      <h2 id="contact-heading" className="info-panel__heading">
-        {CONTACT_CONTENT.heading}
-      </h2>
-      {isEmailRevealed ? (
-        <a href={`mailto:${emailAddress}`} className="info-panel__email">
-          {emailAddress}
-        </a>
-      ) : (
-        <button
-          type="button"
-          className="button button--dark info-panel__reveal-email"
-          onClick={() => setIsEmailRevealed(true)}
-        >
-          {CONTACT_CONTENT.revealEmailLabel}
-        </button>
-      )}
+      <div className="info-panel__heading-row">
+        <h2 id="contact-heading" className="info-panel__heading">
+          {CONTACT_CONTENT.heading}
+        </h2>
+        {isEmailRevealed ? (
+          <a href={`mailto:${emailAddress}`} className="info-panel__email">
+            {emailAddress}
+          </a>
+        ) : (
+          <button
+            type="button"
+            className="button button--dark"
+            onClick={() => setIsEmailRevealed(true)}
+          >
+            {CONTACT_CONTENT.revealEmailLabel}
+          </button>
+        )}
+      </div>
       <p className="info-panel__links">
         {CONTACT_CONTENT.profileLinks.map((profileLink) => (
           <a

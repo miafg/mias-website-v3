@@ -24,8 +24,9 @@
 .hero__headline {
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(2.25rem, 5.5vw, 4.5rem);
-  line-height: 1.5;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.9;
+  padding-bottom: 0.3em;
   letter-spacing: 0;
 }
 
@@ -66,6 +67,10 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(21.25rem, 100%), 1fr));
   gap: 1.75rem;
+}
+
+.project-card__tab {
+  min-height: 1.75rem;
 }
 
 .project-card {
@@ -109,13 +114,24 @@
   scroll-margin-top: var(--space-lg);
 }
 
+.info-panel__heading-row {
+  margin-bottom: var(--space-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) 20px;
+}
+
 .info-panel__heading {
+  font-family: var(--font-script);
+  font-weight: 400;
   font-size: clamp(1.75rem, 3vw, 2.25rem);
-  letter-spacing: -0.04em;
+  line-height: 2;
+  letter-spacing: 0;
 }
 
 .info-panel__email {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: clamp(1.125rem, 2vw, 1.375rem);
   letter-spacing: -0.02em;
@@ -127,10 +143,6 @@
 .info-panel__email:hover {
   color: var(--color-ink);
   text-decoration: underline;
-}
-
-.info-panel__reveal-email {
-  align-self: flex-start;
 }
 
 .info-panel__links {

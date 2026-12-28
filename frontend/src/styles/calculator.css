@@ -38,13 +38,13 @@
   align-items: center;
   gap: var(--space-sm);
   font-size: var(--text-card-title);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
 .step-card__number {
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .table-scroll {
@@ -142,7 +142,7 @@
 }
 
 .ingredient-table__total {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 1rem;
 }
 
@@ -242,8 +242,8 @@
 }
 
 .results-card__price-amount {
-  font-family: var(--font-display);
-  font-weight: 900;
+  font-family: var(--font-body);
+  font-weight: 700;
   font-size: clamp(1.5rem, 3vw, 1.875rem);
   line-height: 1;
   letter-spacing: -0.03em;
@@ -363,8 +363,8 @@
 }
 
 .sticky-results-bar__amount {
-  font-family: var(--font-display);
-  font-weight: 900;
+  font-family: var(--font-body);
+  font-weight: 700;
   font-size: 1.25rem;
 }
 

@@ -85,13 +85,6 @@
   color: var(--color-ink);
 }
 
-.label-text {
-  font-size: var(--text-label);
-  font-weight: 700;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-}
-
 .notecard {
   display: flex;
   flex-direction: column;
@@ -113,7 +106,7 @@
 
 .notecard__title {
   font-size: var(--text-card-title);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
@@ -232,16 +225,7 @@ textarea.input {
 }
 
 .button__arrow {
-  font-family: var(--font-display);
-  font-weight: 800;
-}
-
-.status-badge {
-  padding: 0.1875rem 0.625rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-cocoa);
-  color: var(--color-paper);
-  font-size: 0.75rem;
+  font-family: var(--font-body);
   font-weight: 700;
 }
 
@@ -280,7 +264,7 @@ textarea.input {
 
 .panel-heading {
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 

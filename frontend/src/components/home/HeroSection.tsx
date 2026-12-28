@@ -5,7 +5,9 @@ export default function HeroSection() {
     <section className="hero" aria-labelledby="hero-headline">
       <div className="hero__text">
         <h1 id="hero-headline" className="hero__headline">
-          {HERO_CONTENT.headline}
+          {HERO_CONTENT.headlineLines[0]}
+          <br />
+          {HERO_CONTENT.headlineLines[1]}
           <span className="accent">.</span>
         </h1>
         <p className="hero__introduction">{HERO_CONTENT.introduction}</p>

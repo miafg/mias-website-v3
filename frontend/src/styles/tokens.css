@@ -31,7 +31,6 @@
   --color-sage-light: #dce6c4;
 
   /* Type */
-  --font-display: 'Unbounded', system-ui, sans-serif;
   --font-body: 'Instrument Sans', system-ui, sans-serif;
   --font-script: 'Playwrite FR Trad', cursive;
   --text-display: clamp(3rem, 8vw, 6rem);
@@ -43,7 +42,7 @@
   --text-body: 1.0625rem;
   --text-small: 0.875rem;
   --text-label: 0.8125rem;
-  --tracking-display: -0.045em;
+  --tracking-display: -0.025em;
   --tracking-label: 0.08em;
 
   /* Shape */

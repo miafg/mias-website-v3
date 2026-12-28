@@ -4,10 +4,7 @@ import type { ProjectCardContent } from '../../constants/homeContent';
 export default function ProjectCard({ project }: { project: ProjectCardContent }) {
   const cardBody = (
     <>
-      <div className={`notecard__tab tone-${project.tabTone}`}>
-        <span className="label-text">{project.kind}</span>
-        {project.statusLabel && <span className="status-badge">{project.statusLabel}</span>}
-      </div>
+      <div className={`notecard__tab project-card__tab tone-${project.tabTone}`} />
       <div className="notecard__body">
         <h3 className="project-card__title">{project.title}</h3>
         <p className="project-card__description">{project.description}</p>

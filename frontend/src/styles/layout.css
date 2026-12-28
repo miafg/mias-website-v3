@@ -30,10 +30,11 @@
 }
 
 .site-wordmark {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 1.5rem;
-  letter-spacing: -0.03em;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(1.25rem, 5vw, 1.75rem);
+  line-height: 1.5;
+  letter-spacing: 0;
   text-decoration: none;
 }
 
