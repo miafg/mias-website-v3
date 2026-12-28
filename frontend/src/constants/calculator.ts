@@ -4,7 +4,7 @@ import type { BatchSettings, IngredientCostProblem, IngredientRowInput } from '.
 export const CALCULATOR_INTRO = {
   heading: 'What does your recipe really cost?',
   description:
-    'For home bakers and small makers. Paste a recipe, check the prices, and see the price per item that covers ingredients, your time and overhead.',
+    'A tool for home bakers and small makers. Paste a recipe, pull ingredient prices, add your time and overhead, and see what to charge per item.',
 } as const;
 
 export const DEFAULT_BATCH_SETTINGS: BatchSettings = {
