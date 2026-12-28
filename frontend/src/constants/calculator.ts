@@ -1,4 +1,3 @@
-import { ROUTES } from './routes';
 import type { BatchSettings, IngredientCostProblem, IngredientRowInput } from '../types/calculator';
 
 export const CALCULATOR_INTRO = {
@@ -55,7 +54,6 @@ export const INGREDIENT_COST_PROBLEM_DESCRIPTIONS: Record<IngredientCostProblem,
 export interface FrequentlyAskedQuestion {
   question: string;
   answer: string;
-  link?: { label: string; to: string };
 }
 
 export const FREQUENTLY_ASKED_QUESTIONS: readonly FrequentlyAskedQuestion[] = [
@@ -68,17 +66,6 @@ export const FREQUENTLY_ASKED_QUESTIONS: readonly FrequentlyAskedQuestion[] = [
     question: 'What if I paid a different price?',
     answer:
       'Type your price over the one shown. Your number is used for every calculation, and you can switch back at any time.',
-  },
-  {
-    question: 'How do cups become pounds?',
-    answer:
-      "Behind the scenes, each ingredient gets a weight from King Arthur Baking's ingredient weight chart (a cup of flour is 120 grams), or an AI estimate for anything not on the chart. That's how cups are priced against a bag sold by the pound. For an exact cost, switch the amount's unit to g or oz and enter your own weight.",
-    link: { label: 'See the ingredient weight chart', to: ROUTES.ingredientWeights },
-  },
-  {
-    question: 'What does break-even mean?',
-    answer:
-      "It's what each item costs you to make: ingredients, your time and overhead. Selling at that price covers your costs with nothing left over. Markup is the profit you add on top.",
   },
   {
     question: 'Do you save my recipe?',

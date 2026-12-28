@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { FREQUENTLY_ASKED_QUESTIONS } from '../../constants/calculator';
 
 export default function CalculatorFaq() {
@@ -12,11 +11,6 @@ export default function CalculatorFaq() {
           <details key={faqEntry.question} className="calculator-faq__item" open={entryIndex === 0}>
             <summary>{faqEntry.question}</summary>
             <p>{faqEntry.answer}</p>
-            {faqEntry.link && (
-              <p>
-                <Link to={faqEntry.link.to}>{faqEntry.link.label} →</Link>
-              </p>
-            )}
           </details>
         ))}
       </div>
