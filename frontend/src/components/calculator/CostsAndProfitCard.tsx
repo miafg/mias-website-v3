@@ -45,7 +45,7 @@ export default function CostsAndProfitCard({ batchSettings, onChange }: CostsAnd
             id="items-per-batch"
             className="input"
             inputMode="numeric"
-            placeholder="e.g. 12 buns"
+            placeholder="e.g. 12"
             value={batchSettings.itemsPerBatch}
             onChange={(changeEvent) => onChange({ itemsPerBatch: changeEvent.target.value })}
           />

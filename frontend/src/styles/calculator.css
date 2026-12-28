@@ -402,6 +402,7 @@
 .recipe-input__label-row .inline-button {
   font-size: var(--text-small);
   white-space: nowrap;
+  padding-right: 10px;
 }
 
 .step-card {
