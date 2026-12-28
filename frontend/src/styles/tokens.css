@@ -33,6 +33,7 @@
   /* Type */
   --font-display: 'Unbounded', system-ui, sans-serif;
   --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --font-script: 'Playwrite FR Trad', cursive;
   --text-display: clamp(3rem, 8vw, 6rem);
   --text-h1: clamp(2.5rem, 5vw, 3.75rem);
   --text-h2: clamp(2rem, 4vw, 3.5rem);
