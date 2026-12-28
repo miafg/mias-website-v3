@@ -1,10 +1,9 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import CalculatorFaq from '../components/calculator/CalculatorFaq';
 import CostsAndProfitCard from '../components/calculator/CostsAndProfitCard';
 import IngredientTable from '../components/calculator/IngredientTable';
 import RecipeInputCard from '../components/calculator/RecipeInputCard';
 import ResultsCard from '../components/calculator/ResultsCard';
-import StickyResultsBar from '../components/calculator/StickyResultsBar';
 import StorePickerCard from '../components/calculator/StorePickerCard';
 import {
   CALCULATOR_INTRO,
@@ -16,7 +15,6 @@ import { EXAMPLE_RECIPE_TEXT } from '../constants/exampleRecipe';
 import { STORAGE_KEYS } from '../constants/storageKeys';
 import { useCostCalculator } from '../hooks/useCostCalculator';
 import { useIngredientWeights } from '../hooks/useIngredientWeights';
-import { useIsElementOnScreen } from '../hooks/useIsElementOnScreen';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { ApiRequestError, readRecipeIngredients } from '../lib/apiClient';
 import { toIngredientRowInput } from '../lib/krogerProductSelection';
@@ -35,8 +33,6 @@ export default function RecipeCostCalculator() {
     STORAGE_KEYS.selectedKrogerStore,
     null,
   );
-  const resultsSectionRef = useRef<HTMLDivElement>(null);
-  const isResultsSectionOnScreen = useIsElementOnScreen(resultsSectionRef);
 
   function showIngredients(ingredientInputs: readonly IngredientRowInput[]) {
     const createdIngredients = calculator.replaceIngredients(ingredientInputs);
@@ -132,7 +128,7 @@ export default function RecipeCostCalculator() {
         onAddIngredient={calculator.addEmptyIngredient}
       />
 
-      <div id="results" ref={resultsSectionRef} className="calculator__results">
+      <div id="results" className="calculator__results">
         <CostsAndProfitCard
           batchSettings={calculator.batchSettings}
           onChange={calculator.updateBatchSettings}
@@ -144,7 +140,6 @@ export default function RecipeCostCalculator() {
       </div>
 
       <CalculatorFaq />
-      <StickyResultsBar batchTotals={calculator.batchTotals} isHidden={isResultsSectionOnScreen} />
     </div>
   );
 }

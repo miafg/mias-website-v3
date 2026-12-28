@@ -325,55 +325,6 @@
   color: var(--color-ink-soft);
 }
 
-.sticky-results-bar {
-  position: sticky;
-  bottom: var(--space-sm);
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  width: min(100%, 34rem);
-  margin-inline: auto;
-  padding: var(--space-sm) var(--space-md);
-  border-radius: var(--radius-md);
-  background: var(--color-cocoa);
-  color: var(--color-paper);
-  text-decoration: none;
-  box-shadow: 0 10px 30px -10px rgb(59 46 40 / 60%);
-  transition:
-    opacity 150ms ease,
-    transform 150ms ease;
-}
-
-.sticky-results-bar:hover {
-  color: var(--color-paper);
-}
-
-.sticky-results-bar--hidden {
-  opacity: 0;
-  transform: translateY(0.75rem);
-  pointer-events: none;
-}
-
-.sticky-results-bar__label {
-  margin-right: var(--space-xs);
-  font-size: 0.8125rem;
-  color: var(--color-ink-on-dark);
-}
-
-.sticky-results-bar__amount {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 1.25rem;
-}
-
-.sticky-results-bar__unit,
-.sticky-results-bar__link {
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-
 .store-picker {
   display: flex;
   flex-wrap: wrap;
