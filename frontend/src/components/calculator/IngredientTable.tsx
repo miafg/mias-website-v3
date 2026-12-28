@@ -11,6 +11,7 @@ interface IngredientTableProps {
   onUpdateIngredient: (ingredientId: string, changes: Partial<IngredientRowInput>) => void;
   onIngredientNameEditFinished: (ingredient: IngredientRow) => void;
   onSelectKrogerProduct: (ingredientId: string, productId: string | null) => void;
+  onRestoreKrogerPrice: (ingredientId: string) => void;
   onRetryPriceLookup: (ingredient: IngredientRow) => void;
   onRemoveIngredient: (ingredientId: string) => void;
   onAddIngredient: () => void;
@@ -24,6 +25,7 @@ export default function IngredientTable({
   onUpdateIngredient,
   onIngredientNameEditFinished,
   onSelectKrogerProduct,
+  onRestoreKrogerPrice,
   onRetryPriceLookup,
   onRemoveIngredient,
   onAddIngredient,
@@ -75,6 +77,7 @@ export default function IngredientTable({
                   onChange={(changes) => onUpdateIngredient(ingredient.id, changes)}
                   onNameEditFinished={() => onIngredientNameEditFinished(ingredient)}
                   onSelectProduct={(productId) => onSelectKrogerProduct(ingredient.id, productId)}
+                  onRestoreKrogerPrice={() => onRestoreKrogerPrice(ingredient.id)}
                   onRetryPriceLookup={() => onRetryPriceLookup(ingredient)}
                   onRemove={() => onRemoveIngredient(ingredient.id)}
                 />

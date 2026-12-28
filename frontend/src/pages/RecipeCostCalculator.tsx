@@ -122,6 +122,7 @@ export default function RecipeCostCalculator() {
         onUpdateIngredient={calculator.updateIngredient}
         onIngredientNameEditFinished={handleIngredientNameEditFinished}
         onSelectKrogerProduct={calculator.chooseKrogerProduct}
+        onRestoreKrogerPrice={calculator.restoreKrogerPriceFor}
         onRetryPriceLookup={lookUpPriceForIngredient}
         onRemoveIngredient={calculator.removeIngredient}
         onAddIngredient={calculator.addEmptyIngredient}

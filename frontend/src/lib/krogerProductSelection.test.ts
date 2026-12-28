@@ -7,6 +7,7 @@ import {
   chooseBestKrogerProduct,
   rankKrogerProductsForIngredient,
   describeKrogerProduct,
+  restoreKrogerPrice,
   selectKrogerProduct,
   toIngredientRowInput,
 } from './krogerProductSelection';
@@ -245,7 +246,7 @@ describe('applyKrogerSearchResults', () => {
   });
 });
 
-describe('selectKrogerProduct', () => {
+describe('selectKrogerProduct and restoreKrogerPrice', () => {
   it('switches to another product and its package size', () => {
     const flour = applyKrogerSearchResults(createIngredientRow(flourInput), [
       buildProduct({}),
@@ -278,6 +279,14 @@ describe('selectKrogerProduct', () => {
     expect(flourWithoutProduct.selectedKrogerProductId).toBeNull();
     expect(flourWithoutProduct.packagePrice).toBe('');
     expect(flourWithoutProduct.packageSize).toBe('5');
+  });
+
+  it("goes back to Kroger's price after the user typed their own", () => {
+    const flour = applyKrogerSearchResults(createIngredientRow(flourInput), [buildProduct({})]);
+    const flourWithUserPrice = applyIngredientChanges(flour, { packagePrice: '4.50' });
+    const restoredFlour = restoreKrogerPrice(flourWithUserPrice);
+    expect(restoredFlour.packagePrice).toBe('2.99');
+    expect(restoredFlour.isPriceEnteredByUser).toBe(false);
   });
 });
 

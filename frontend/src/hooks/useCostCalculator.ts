@@ -3,7 +3,11 @@ import { DEFAULT_BATCH_SETTINGS, EMPTY_INGREDIENT_ROW } from '../constants/calcu
 import { searchKrogerProducts } from '../lib/apiClient';
 import { calculateBatchTotals, calculateIngredientCost } from '../lib/costMath';
 import { applyIngredientChanges, createIngredientRow } from '../lib/ingredientWeight';
-import { applyKrogerSearchResults, selectKrogerProduct } from '../lib/krogerProductSelection';
+import {
+  applyKrogerSearchResults,
+  restoreKrogerPrice,
+  selectKrogerProduct,
+} from '../lib/krogerProductSelection';
 import type { IngredientWeightReference } from '../../../shared/ingredientWeightTypes';
 import type { BatchSettings, IngredientRow, IngredientRowInput } from '../types/calculator';
 
@@ -87,6 +91,10 @@ export function useCostCalculator(ingredientWeights: readonly IngredientWeightRe
     transformIngredient(ingredientId, (ingredient) => selectKrogerProduct(ingredient, productId));
   }
 
+  function restoreKrogerPriceFor(ingredientId: string) {
+    transformIngredient(ingredientId, restoreKrogerPrice);
+  }
+
   function updateBatchSettings(changes: Partial<BatchSettings>) {
     setBatchSettings((currentSettings) => ({ ...currentSettings, ...changes }));
   }
@@ -102,6 +110,7 @@ export function useCostCalculator(ingredientWeights: readonly IngredientWeightRe
     replaceIngredients,
     lookUpKrogerPrices,
     chooseKrogerProduct,
+    restoreKrogerPriceFor,
     updateBatchSettings,
   };
 }

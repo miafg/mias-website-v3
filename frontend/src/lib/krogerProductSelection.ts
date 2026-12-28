@@ -251,3 +251,13 @@ export function applyKrogerSearchResults(
     ? selectKrogerProduct(ingredientWithProducts, bestProduct.productId, false)
     : ingredientWithProducts;
 }
+
+export function restoreKrogerPrice(ingredient: IngredientRow): IngredientRow {
+  const selectedProduct = findSelectedKrogerProduct(ingredient);
+  if (!selectedProduct || selectedProduct.currentPrice === null) return ingredient;
+  return {
+    ...ingredient,
+    isPriceEnteredByUser: false,
+    packagePrice: selectedProduct.currentPrice.toFixed(2),
+  };
+}

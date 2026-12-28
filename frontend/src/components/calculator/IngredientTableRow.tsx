@@ -19,6 +19,7 @@ interface IngredientTableRowProps {
   onChange: (changes: Partial<IngredientRowInput>) => void;
   onNameEditFinished: () => void;
   onSelectProduct: (productId: string | null) => void;
+  onRestoreKrogerPrice: () => void;
   onRetryPriceLookup: () => void;
   onRemove: () => void;
 }
@@ -30,6 +31,7 @@ export default function IngredientTableRow({
   onChange,
   onNameEditFinished,
   onSelectProduct,
+  onRestoreKrogerPrice,
   onRetryPriceLookup,
   onRemove,
 }: IngredientTableRowProps) {
@@ -118,6 +120,14 @@ export default function IngredientTableRow({
             onChange={(changeEvent) => onChange({ packagePrice: changeEvent.target.value })}
           />
         </div>
+        {isShowingUserPrice && (
+          <p className="price-note">
+            Your price ·{' '}
+            <button type="button" className="inline-button" onClick={onRestoreKrogerPrice}>
+              use Kroger's
+            </button>
+          </p>
+        )}
         {!isShowingUserPrice && selectedKrogerProduct?.isOnSale && (
           <p className="price-note price-note--sale">
             Sale · reg. {formatCurrency(selectedKrogerProduct.regularPrice)}
