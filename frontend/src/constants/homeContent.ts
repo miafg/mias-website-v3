@@ -15,8 +15,11 @@ export interface ProjectCardContent {
 export const HERO_CONTENT = {
   headline: "Hi, I'm Mia",
   introduction:
-    "Engineer by day, baker by night. I've spent 10 years building products end to end. Here are some of my personal projects where I try out AI-powered ideas. Come bake with me!",
-  photoPlaceholderLabel: 'Photo coming soon',
+    "Engineer by day, baker by night. I've spent 10 years building scalable products end to end. Here are some of my personal projects trying out AI-powered ideas. Come bake with me!",
+  photo: {
+    source: '/images/mia-mountain-terrace.jpg',
+    description: 'Mia smiling on a wooden terrace with snowy mountain peaks behind her',
+  },
 } as const;
 
 export const WORK_SECTION_CONTENT = {
@@ -43,7 +46,7 @@ export const PROJECT_CARDS: readonly ProjectCardContent[] = [
 ];
 
 export const CONTACT_CONTENT = {
-  heading: 'Say hi',
+  heading: 'Say hi 👋',
   revealEmailLabel: 'Get in touch',
   emailMailbox: 'hello',
   emailDomain: SITE_DOMAIN,

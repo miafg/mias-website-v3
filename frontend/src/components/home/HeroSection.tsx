@@ -10,13 +10,13 @@ export default function HeroSection() {
         </h1>
         <p className="hero__introduction">{HERO_CONTENT.introduction}</p>
       </div>
-      <div
-        className="hero__photo tone-rice"
-        role="img"
-        aria-label={HERO_CONTENT.photoPlaceholderLabel}
-      >
-        <span className="hero__photo-label">{HERO_CONTENT.photoPlaceholderLabel}</span>
-      </div>
+      <img
+        className="hero__photo"
+        src={HERO_CONTENT.photo.source}
+        alt={HERO_CONTENT.photo.description}
+        width={1600}
+        height={1200}
+      />
     </section>
   );
 }

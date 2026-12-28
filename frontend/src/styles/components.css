@@ -58,7 +58,7 @@
 }
 
 .button--dark {
-  background: var(--color-ink);
+  background: var(--color-cocoa);
   color: var(--color-paper);
 }
 
@@ -164,7 +164,7 @@
 }
 
 .tone-ink {
-  background-color: var(--color-ink);
+  background-color: var(--color-cocoa);
   color: var(--color-paper);
 }
 
@@ -239,7 +239,7 @@ textarea.input {
 .status-badge {
   padding: 0.1875rem 0.625rem;
   border-radius: var(--radius-pill);
-  background: var(--color-ink);
+  background: var(--color-cocoa);
   color: var(--color-paper);
   font-size: 0.75rem;
   font-weight: 700;
@@ -318,7 +318,7 @@ textarea.input {
 }
 
 .segmented-control__option[aria-pressed='true'] {
-  background: var(--color-ink);
+  background: var(--color-cocoa);
   color: var(--color-paper);
 }
 
