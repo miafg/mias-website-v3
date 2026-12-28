@@ -28,7 +28,7 @@ export const PROJECT_CARDS: readonly ProjectCardContent[] = [
   {
     title: 'Recipe cost calculator',
     description:
-      'Paste any recipe, pull current Kroger prices, and see your break-even price per item.',
+      'Paste any recipe, pull current grocery prices, and see your break-even price per item.',
     tabTone: 'orange',
     link: { label: 'Open the calculator', to: ROUTES.recipeCost },
   },
