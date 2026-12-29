@@ -4,10 +4,11 @@ import ProjectCard from './ProjectCard';
 
 export default function WorkSection() {
   return (
-    <section id={HOME_SECTION_IDS.work} className="home-section" aria-labelledby="work-heading">
-      <div className="section-heading">
-        <h2 id="work-heading">{WORK_SECTION_CONTENT.heading}</h2>
-      </div>
+    <section
+      id={HOME_SECTION_IDS.work}
+      className="home-section"
+      aria-label={WORK_SECTION_CONTENT.accessibleLabel}
+    >
       <div className="project-grid">
         {PROJECT_CARDS.map((project) => (
           <ProjectCard key={project.title} project={project} />

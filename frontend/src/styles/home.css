@@ -55,14 +55,6 @@
   scroll-margin-top: var(--space-lg);
 }
 
-.section-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-sm);
-}
-
 .project-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(21.25rem, 100%), 1fr));

@@ -21,7 +21,7 @@ export const HERO_CONTENT = {
 } as const;
 
 export const WORK_SECTION_CONTENT = {
-  heading: 'On the menu',
+  accessibleLabel: 'Projects',
 } as const;
 
 export const PROJECT_CARDS: readonly ProjectCardContent[] = [
