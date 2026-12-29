@@ -29,20 +29,20 @@ export default function ContactSection() {
             {CONTACT_CONTENT.revealEmailLabel}
           </button>
         )}
+        <p className="info-panel__links">
+          {CONTACT_CONTENT.profileLinks.map((profileLink) => (
+            <a
+              key={profileLink.url}
+              href={profileLink.url}
+              className="text-link"
+              target="_blank"
+              rel="noreferrer"
+            >
+              {profileLink.label}
+            </a>
+          ))}
+        </p>
       </div>
-      <p className="info-panel__links">
-        {CONTACT_CONTENT.profileLinks.map((profileLink) => (
-          <a
-            key={profileLink.url}
-            href={profileLink.url}
-            className="text-link"
-            target="_blank"
-            rel="noreferrer"
-          >
-            {profileLink.label}
-          </a>
-        ))}
-      </p>
     </section>
   );
 }

@@ -115,7 +115,6 @@
 }
 
 .info-panel__heading-row {
-  margin-bottom: var(--space-sm);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -146,6 +145,7 @@
 }
 
 .info-panel__links {
+  margin-left: auto;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-md);
