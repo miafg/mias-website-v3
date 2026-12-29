@@ -34,7 +34,7 @@ export default function RecipeInputCard({
       <div className="field">
         <div className="recipe-input__label-row">
           <label htmlFor="recipe-text" className="field__hint">
-            The whole recipe or just the ingredients. Duplicate ingredients are combined for you.
+            The whole recipe or just the ingredients..
           </label>
           <button
             type="button"
