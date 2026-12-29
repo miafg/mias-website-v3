@@ -168,6 +168,51 @@ describe('rankKrogerProductsForIngredient', () => {
     expect(rankedProducts.map((product) => product.productId)).toEqual(['cheese']);
   });
 
+  it('skips products where the ingredient only describes something else', () => {
+    const cinnamon = createIngredientRow({
+      ...cardamomInput,
+      name: 'Simple Truth Organic cinnamon',
+      amount: '1',
+      estimatedGrams: '2.6',
+      groceryProductSearchTerm: 'simple truth organic cinnamon',
+      preferredBrand: 'Simple Truth',
+    });
+    const products = [
+      buildProduct({
+        productId: 'applesauce',
+        brand: 'Simple Truth Organic',
+        description: 'Simple Truth Organic® Cinnamon Applesauce Cups',
+        sizeText: '6 ct / 4 oz',
+        currentPrice: 3.99,
+      }),
+      buildProduct({
+        productId: 'cookies',
+        brand: 'Simple Truth',
+        description: 'Simple Truth® Cinnamon Breakfast Cookies',
+        sizeText: '5 ct / 1.76 oz',
+        currentPrice: 3.29,
+      }),
+      buildProduct({
+        productId: 'saigon-cinnamon',
+        brand: 'Simple Truth Organic',
+        description: 'Simple Truth Organic® Ground Saigon Cinnamon',
+        sizeText: '1.45 oz',
+        currentPrice: 3.99,
+      }),
+      buildProduct({
+        productId: 'cinnamon-sticks',
+        brand: 'Simple Truth Organic',
+        description: 'Simple Truth Organic® Cinnamon Sticks',
+        sizeText: '1.1 oz',
+        currentPrice: 5.49,
+      }),
+    ];
+    expect(
+      rankKrogerProductsForIngredient(cinnamon, products).map((product) => product.productId),
+    ).toEqual(['saigon-cinnamon', 'cinnamon-sticks']);
+    expect(chooseBestKrogerProduct(cinnamon, products)?.productId).toBe('saigon-cinnamon');
+  });
+
   it('matches singular and plural words', () => {
     const egg = createIngredientRow({
       ...flourInput,

@@ -8,6 +8,7 @@ import {
   ADD_IN_MARKER_WORDS,
   EGG_NAME_PATTERN,
   FLAVOR_ONLY_MARKER_WORDS,
+  WORDS_ALLOWED_AFTER_INGREDIENT_NAME,
   MINIMUM_SEARCH_WORD_LENGTH,
 } from '../constants/productMatching';
 
@@ -50,7 +51,21 @@ function isProductTheIngredientItself(
       (FLAVOR_ONLY_MARKER_WORDS as readonly string[]).includes(word) &&
       !productTypeWords.includes(word),
   );
-  return containsAllWords(mainNameWords, productTypeWords) && !isOnlyFlavoredWithIngredient;
+  const lastIngredientWordIndex = mainNameWords.findLastIndex((word) =>
+    productTypeWords.includes(word),
+  );
+  const isIngredientTheLastNameWord = mainNameWords
+    .slice(lastIngredientWordIndex + 1)
+    .every(
+      (word) =>
+        /^\d/.test(word) ||
+        (WORDS_ALLOWED_AFTER_INGREDIENT_NAME as readonly string[]).includes(word),
+    );
+  return (
+    containsAllWords(mainNameWords, productTypeWords) &&
+    isIngredientTheLastNameWord &&
+    !isOnlyFlavoredWithIngredient
+  );
 }
 
 function isCountedIngredient(ingredient: IngredientRow): boolean {
